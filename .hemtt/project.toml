@@ -10,7 +10,7 @@ patch = 0
 git_hash = 0
 
 [files]
-include = ["mod.cpp", "betterest_inv_ca.paa", "betterest_inv_small_ca.paa", "LICENSE.txt", "CHANGELOG.md", "README.md"]
+include = ["mod.cpp", "artwork/logo/betterest-inventory-transparent.png", "LICENSE.txt", "CHANGELOG.md", "README.md"]
 
 [hemtt.build]
 pdrive = "disallow"

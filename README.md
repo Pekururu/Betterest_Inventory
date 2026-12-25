@@ -1,36 +1,45 @@
-# Betterest Inventory 0.3.0
+<p align="center">
+  <img src="artwork/logo/betterest-inventory-transparent.png" alt="" width="200">
+</p>
 
-Search your gear and move stacks in the Arma 3 inventory. Requires [CBA_A3](https://steamcommunity.com/sharedfiles/filedetails/?id=450814997). Optional integrations include ACE3, TFAR, ACRE2, TRE (Tactical Radio Environment), Dual Weapons (`secondary_weapons`), and Exile.
+<h1 align="center">Betterest Inventory</h1>
+
+<p align="center">
+  <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3862337708">Steam Workshop</a>
+  &nbsp;·&nbsp;
+  <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=450814997">CBA_A3</a>
+</p>
+
+Search nearby loot, your uniform, vest and backpack side by side in Arma 3. Hover over a weapon to find compatible ammo, then move exactly as much as you need.
 
 ## Installation
 
-Enable CBA_A3 and Betterest Inventory in the Arma 3 Launcher. Disable older builds and other inventory replacements. If installing manually, extract the release ZIP and add the extracted `@betterest_inv` folder as a local mod. Server admins using signature checks can install the included public key in the server's Keys folder.
+Subscribe to Betterest Inventory and CBA_A3 on Steam Workshop. Enable both in the Arma 3 Launcher and disable older builds and other inventory replacements.
+
+For manual installation, extract the release ZIP and add `@betterest_inv` as a local mod. Servers that check signatures need the included public key in their `Keys` folder.
 
 ## Controls
 
 | Action | Result |
 |---|---|
-| Hover over an equipped weapon | Show primary-muzzle carried rounds and magazine count. Highlight compatible items in amber across visible containers. |
-| Hover over a gear label | Read the full localized display name. |
-| Ctrl+F or click the search field | Filter by item name or class across the visible source, uniform, vest, and backpack. Esc or X clears the query. |
-| Drag normally | Move one. The pale amber segment previews additional capacity used by supported stacks, and the header previews net weight change. |
-| Shift or Ctrl while taking or putting | Transfer up to 5 or all matching items that fit. |
-| Hold Alt before dragging a list row to another list | Open the in-display quantity prompt for simple items, facewear, or magazines. Enter/Numpad Enter confirms; Esc or clicking outside cancels. |
-| Right-click a partial magazine (non-ACE) | **Repack Magazines** combines 2+ partial magazines of that type with exact round conservation. Automatically skipped when `ace_magazinerepack` is loaded. |
-| ACRE2 or TRE `Open` button | Open a radio from its cargo row. Load only one of ACRE2 and TRE. |
-| TFAR `Open SW` / `Open LR` buttons | Opens the active SW or LR radio dialog directly. Open SW requires TFAR multiplayer radio settings. |
+| Ctrl+F or click the search field | Search all four columns by item name or class. Press Esc or click X to clear. |
+| Hover over an equipped weapon | See carried rounds and magazine count for the primary muzzle. Compatible items light up in amber. |
+| Hover over a shortened label | Read the full localized name. |
+| Drag | Move one item. The pale amber segment previews stack capacity and the header shows the weight change. |
+| Shift + drag | Move up to five items. |
+| Ctrl + drag | Move as many items as fit. |
+| Hold Alt before dragging between lists | Choose a quantity for simple items, facewear or magazines. Press Enter to confirm or Esc to cancel. |
+| Right-click a partial magazine | Select **Repack Magazines** to combine two or more partial magazines of the same type. |
 
-Exact moves require both objects to be local in multiplayer. Keep rapification disabled (`addons/main/addon.toml`) so Arma evaluates optional ACE, TFAR, ACRE2, TRE, and Exile `#if __has_include` guards against the active mod set.
+In multiplayer, exact transfers require both objects to be local to your client.
+
+## Optional mods
+
+- **ACE3** handles repacking when its magazine repack component is loaded.
+- **ACRE2 or TRE** adds an **Open** button to radio rows. Load only one of these mods at a time.
+- **TFAR** adds **Open SW** and **Open LR** buttons for active radios. Open SW requires TFAR multiplayer radio settings.
+- **Dual Weapons** (`secondary_weapons`) and **Exile** are also supported.
 
 ## License
 
 Copyright 2026 Pek. [Arma Public License Share Alike](https://www.bohemia.net/en/licenses/arma-public-license-share-alike) (APL-SA).
-
-## Build and Verification
-
-- Signed release from source: `powershell -ExecutionPolicy Bypass -File ./build.ps1 -Release`. Publish the contents of `.hemttout/release` or distribute the versioned ZIP in `releases`.
-
-- Build: `powershell -ExecutionPolicy Bypass -File ./build.ps1` (requires `hemtt` on `PATH`; outputs `@Betterest_Inventory/addons/betterest_inv_main.pbo`).
-- Static check: `hemtt check --no-color`
-- Layout checks: `python tests/layout.py` (60 checks across 1920x1080, 2560x1440, 3440x1440, 5 UI scales, and 4 mod profiles).
-- Single-player Arma 3 checks: `tests/stratis.sqf` in the source tree.
