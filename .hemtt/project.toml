@@ -1,0 +1,17 @@
+name = "Betterest Inventory"
+author = "Pek"
+prefix = "betterest_inv"
+mainprefix = "x"
+
+[version]
+major = 0
+minor = 3
+patch = 0
+git_hash = 0
+
+[files]
+include = ["mod.cpp", "betterest_inv_ca.paa", "betterest_inv_small_ca.paa", "LICENSE.txt", "CHANGELOG.md", "README.md"]
+
+[hemtt.build]
+pdrive = "disallow"
+

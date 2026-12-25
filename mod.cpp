@@ -1,0 +1,10 @@
+name = "Betterest Inventory";
+author = "Pek";
+picture = "betterest_inv_ca.paa";
+logo = "betterest_inv_small_ca.paa";
+logoSmall = "betterest_inv_small_ca.paa";
+logoOver = "betterest_inv_small_ca.paa";
+tooltip = "Betterest Inventory";
+tooltipOwned = "Betterest Inventory";
+overview = "Search your gear, move stacks and preview carrying capacity in the Arma 3 inventory. Requires CBA_A3.";
+description = "Betterest Inventory by Pek | Requires CBA_A3";

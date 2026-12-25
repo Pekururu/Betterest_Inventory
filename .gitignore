@@ -1,0 +1,8 @@
+.workspace/
+.hemttout/
+@Betterest_Inventory/
+releases/
+*.log
+__pycache__/
+*.hemttprivatekey
+*.biprivatekey
