@@ -1,4 +1,4 @@
-# Betterest Inventory 0.3.0 — Manual Test Checklist
+# Betterest Inventory — Manual Test Checklist
 
 Load **`.hemttout/build`** (`betterest_inv_main.pbo`) + **CBA_A3**. Disable the original Better Inventory if installed.
 Pek confirmed multiplayer testing before the rename. Individual boxes below track separate checks on the renamed build.

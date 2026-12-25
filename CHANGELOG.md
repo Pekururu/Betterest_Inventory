@@ -1,5 +1,10 @@
 # Betterest Inventory
 
+## 0.3.1 (unreleased)
+
+- Use a persistent signing key. Server admins should install the included Betterest_Inventory.bikey when upgrading from 0.3.0.
+- Package launcher logos inside the main addon.
+
 ## 0.3.0
 
 First Workshop release.

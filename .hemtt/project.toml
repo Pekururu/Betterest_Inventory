@@ -6,7 +6,7 @@ mainprefix = "x"
 [version]
 major = 0
 minor = 3
-patch = 0
+patch = 1
 git_hash = 0
 
 [files]
@@ -15,3 +15,7 @@ include = ["mod.cpp", "artwork/logo/betterest-inventory-transparent.png", "LICEN
 [hemtt.build]
 pdrive = "disallow"
 
+# tools/release.ps1 signs with the persistent key before packaging.
+[hemtt.release]
+sign = false
+archive = false

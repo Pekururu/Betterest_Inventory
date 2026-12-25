@@ -1,6 +1,6 @@
 # Developing Betterest Inventory
 
-Run these commands from the project root with HEMTT and Python 3 on PATH.
+Run these commands from the project root with HEMTT 1.24.0 and Python 3 on PATH.
 
 ```powershell
 hemtt check
@@ -20,12 +20,13 @@ Copy [stratis.sqf](tests/stratis.sqf) into the mission root as `init.sqf` and co
 
 Start with CBA_A3 alone. Repeat with ACE3 and each radio integration separately. Inspect the Arma RPT for `QOL` results and script errors. `BI_TEST DONE` indicates completion only. Use the [manual checklist](tests/manual-checklist.md) for interactive checks.
 
+GitHub Actions runs the addon checks, build and layout tests. It does not launch Arma or sign files.
+
 ## Signed releases
 
-Update the version in [project.toml](.hemtt/project.toml) and the [changelog](CHANGELOG.md). Run the release script from PowerShell.
+1. Update the version in [project.toml](.hemtt/project.toml) and the [changelog](CHANGELOG.md). Commit, push and wait for Validate to pass on that commit.
+2. On the signing machine, run `powershell -NoProfile -ExecutionPolicy Bypass -File ./tools/release.ps1`. The script expects Arma 3 Tools and the established key pair under `Documents/Arma 3 Signing Keys/Betterest_Inventory`. Override the paths with `-Signer` and `-KeyDirectory`. Keep the private key outside Git and back it up securely.
+3. Test the signed `.hemttout/release` folder in Arma. The script checks the public key fingerprint and verifies each PBO before writing `releases/betterest_inv-<version>.zip`. A rebuild replaces the local ZIP for that version. Use a new version for any change after publication.
+4. After testing, create a GitHub Release at the tested commit with a matching `v<version>` tag, changelog notes and that exact ZIP. Upload the same tested mod folder to the existing Steam Workshop item. Keep its visibility unchanged.
 
-```powershell
-powershell -ExecutionPolicy Bypass -File ./tools/release.ps1
-```
-
-The script runs HEMTT and verifies the PBO signature against the generated public key. Test the signed mod in `.hemttout/release` before distributing the versioned ZIP in `releases`. Keep the PBO, signature and public key from the same build together. The script does not upload to Steam.
+Use the script for distribution. Plain `hemtt release` produces unsigned staging files and replaces the release folder. Neither command publishes anything.
