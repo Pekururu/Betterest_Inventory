@@ -1,0 +1,52 @@
+name: Report a problem
+description: Something in the inventory is broken or looks wrong.
+labels: [Bug]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What went wrong?
+      description: Say what you expected too. Screenshots help. For transfers, name the item, where it came from and where it was going.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open the inventory at a crate
+        2. ...
+    validations:
+      required: true
+  - type: textarea
+    id: mods
+    attributes:
+      label: Mod list
+      description: Include the Betterest Inventory version. Say if it still happens with only CBA_A3 loaded.
+    validations:
+      required: true
+  - type: dropdown
+    id: session
+    attributes:
+      label: Where did it happen?
+      options: [Singleplayer, Hosted multiplayer, Dedicated server]
+    validations:
+      required: true
+  - type: dropdown
+    id: layout
+    attributes:
+      label: Inventory layout
+      options: [Betterest, Vanilla, AIO]
+    validations:
+      required: true
+  - type: input
+    id: screen
+    attributes:
+      label: Resolution and interface size
+      placeholder: 2560 x 1440, Small
+  - type: textarea
+    id: log
+    attributes:
+      label: Script errors
+      description: Paste any error text from the screen or the RPT log in %LOCALAPPDATA%\Arma 3.
+      render: text

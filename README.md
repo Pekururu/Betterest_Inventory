@@ -59,6 +59,10 @@ The same settings are under **Options > Addon Options > Betterest Inventory**.
 - **TFAR** adds **Open SW** and **Open LR** buttons for active radios. Open SW requires TFAR multiplayer radio settings.
 - **Dual Weapons** (`secondary_weapons`) and **Exile** are also supported.
 
+## Feedback
+
+Found a problem or have a suggestion? [Open an issue](https://github.com/Pekururu/Betterest_Inventory/issues).
+
 ## License
 
 Copyright 2026 Pek. [Arma Public License Share Alike](https://www.bohemia.net/en/licenses/arma-public-license-share-alike) (APL-SA).
