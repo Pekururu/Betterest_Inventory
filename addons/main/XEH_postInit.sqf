@@ -46,7 +46,7 @@ if (!isClass (configFile >> "CfgPatches" >> "ace_magazinerepack")) then {
         ["CONTAINER"],
         ["Repack Magazines", "Combine partial magazines of this type"],
         [],
-        "",
+        "\A3\ui_f\data\igui\cfg\actions\reload_ca.paa",
         [
             {true},
             {

@@ -1,4 +1,5 @@
 #define _ARMA_
+#define BINV_CONFIG
 #include "palette.hpp"
 #include "layout.hpp"
 
@@ -10,9 +11,20 @@
     #endif
 #endif
 
+#if __has_include("\z\tfar\addons\core\script_component.hpp")
+    #define BINV_RADIO BINV_TOOL_H(2,63)
+#else
+    #define BINV_RADIO BINV_TOOL(2)
+#endif
+
 #define BINV_SLOT_LAYER(name,rect) \
     class BinvBg_##name: BinvSlotBg { rect; }; \
     class BinvFrame_##name: BinvFrame { rect; }
+
+// Shortcut hint: a key label with its description beside it.
+#define BINV_HINT(name,left,width,key,noteWidth,note) \
+    class Binv_HintKey_##name: BinvLabel { BINV_AIO_ONLY(left,1033,width,23); style = 2; text = key; sizeEx = BINV_STR(15 * BINV_DY); colorBackground[] = {BINV_SLOT,1}; }; \
+    class Binv_HintNote_##name: BinvLabel { BINV_AIO_ONLY(left + width + 6,1033,noteWidth,23); text = note; sizeEx = BINV_STR(15 * BINV_DY); colorText[] = {BINV_SECONDARY,1}; }
 
 class CfgPatches
 {
@@ -29,6 +41,7 @@ class CfgPatches
             "cba_events",
             "cba_keybinding",
             "cba_main",
+            "cba_settings",
             "cba_ui",
             "cba_xeh"
         };
@@ -159,7 +172,7 @@ class RscButton;
 class BinvSlotBg: RscText
 {
     idc = -1;
-    colorBackground[] = {BINV_SLOT,1};
+    colorBackground[] = {BINV_SLOT,BINV_FADE};
 };
 class BinvFrame: RscFrame
 {
@@ -186,6 +199,13 @@ class BinvButton: RscButton
     colorFocused[] = {BINV_EDGE,1};
     colorShadow[] = {0,0,0,0};
     sizeEx = BINV_STR(16 * BINV_DY);
+};
+class BinvBadge: BinvLabel
+{
+    style = 2;
+    colorText[] = {BINV_MAIN,1};
+    colorBackground[] = {BINV_ACCENT,1};
+    sizeEx = BINV_STR(14 * BINV_DY);
 };
 class BinvAccentButton: BinvButton
 {
@@ -227,6 +247,22 @@ class BinvEdit: RscEdit
     colorBackground[] = {BINV_SLOT,1};
 };
 
+// CBA's item context menu (Repack Magazines). fnc_itemMenu draws it below this invisible list.
+class cba_ui_ItemContextMenu: RscListBox
+{
+    font = "RobotoCondensed";
+    shadow = 0;
+    sizeEx = BINV_FONT;
+    sizeEx2 = BINV_FONT;
+    rowHeight = BINV_MENU_ROW;
+    // Plain numbers: CBA passes these two straight to lbSetColor.
+    colorText[] = {0.90196,0.91373,0.90980,1};
+    colorDisabled[] = {0.67059,0.70980,0.70980,0.6};
+    colorSelectBackground[] = {0,0,0,0};
+    colorSelectBackground2[] = {0,0,0,0};
+    colorBackground[] = {0,0,0,0};
+};
+
 class RscDisplayInventory
 {
     class Colors
@@ -242,24 +278,34 @@ class RscDisplayInventory
 
     class ControlsBackground
     {
-        class Binv_BodyBg: RscText { idc = -1; BINV_BODY; colorBackground[] = {BINV_MAIN,0.97}; };
+        class Binv_BodyBg: RscText { idc = -1; BINV_BODY; colorBackground[] = {BINV_MAIN,BINV_BODY_FADE}; };
         class Binv_BodyFrame: BinvFrame { BINV_BODY; };
+        class Binv_PlayerBg: RscText { idc = -1; BINV_BODY2; colorBackground[] = {BINV_MAIN,BINV_BODY_FADE}; };
+        class Binv_PlayerFrame: BinvFrame { BINV_BODY2; };
+        class Binv_GearBg: RscText { idc = -1; BINV_BODY3; colorBackground[] = {BINV_MAIN,BINV_BODY_FADE}; };
+        class Binv_GearFrame: BinvFrame { BINV_BODY3; };
+        class Binv_FooterBg: RscText { idc = -1; BINV_FOOTER; colorBackground[] = {BINV_MAIN,BINV_BODY_FADE}; };
+        class Binv_FooterFrame: BinvFrame { BINV_FOOTER; };
         class Binv_TitleFrame: BinvFrame { BINV_TITLE; };
 
-        class Binv_UniformPanel: BinvLabel { BINV_RECT(BINV_COL(1),373,BINV_COL_W,64); colorBackground[] = {BINV_PANEL,1}; };
-        class Binv_VestPanel: BinvLabel { BINV_RECT(BINV_COL(2),373,BINV_COL_W,64); colorBackground[] = {BINV_PANEL,1}; };
-        class Binv_BackpackPanel: BinvLabel { BINV_RECT(BINV_COL(3),373,BINV_COL_W,64); colorBackground[] = {BINV_PANEL,1}; };
+        class Binv_UniformPanel: BinvLabel { idc = 9435; BINV_CARD(1); colorBackground[] = {BINV_PANEL,BINV_FADE}; };
+        class Binv_VestPanel: BinvLabel { idc = 9436; BINV_CARD(2); colorBackground[] = {BINV_PANEL,BINV_FADE}; };
+        class Binv_BackpackPanel: BinvLabel { idc = 9437; BINV_CARD(3); colorBackground[] = {BINV_PANEL,BINV_FADE}; };
 
-        class Binv_TrackGround: BinvLabel { BINV_RECT(BINV_COL(0),907,BINV_COL_W,BINV_BOTTOM_H); colorBackground[] = {BINV_EDGE,1}; };
-        class Binv_TrackTotal: BinvLabel { BINV_RECT(BINV_COL(1),907,BINV_SPAN - BINV_COL_W - BINV_GAP,BINV_BOTTOM_H); colorBackground[] = {BINV_EDGE,1}; };
+        class Binv_GroundLoadPanel: BinvLabel { BINV_NOT_BETTEREST(BINV_VX(1.5),BINV_VY(22.5),11 * BINV_U,BINV_U,716,965,560,34); colorBackground[] = {BINV_PANEL,BINV_FADE}; };
+        class Binv_TotalLoadPanel: BinvLabel { BINV_NOT_BETTEREST(BINV_VX(15.1),BINV_VY(22.5),23.4 * BINV_U,BINV_U,42,91,556,61); colorBackground[] = {BINV_PANEL,BINV_FADE}; };
+        class Binv_OpenPanel: BinvLabel { BINV_VANILLA_ONLY(BINV_VX(15.1),BINV_VY(6),11 * BINV_U,BINV_VHEAD_H); colorBackground[] = {BINV_SLOT,BINV_FADE}; };
+
+        class Binv_TrackGround: BinvLabel { BINV_LOAD_GROUND; colorBackground[] = {BINV_EDGE,1}; };
+        class Binv_TrackTotal: BinvLabel { BINV_LOAD_TOTAL; colorBackground[] = {BINV_EDGE,1}; };
         class Binv_TrackUniform: BinvLabel { BINV_LOAD(1); colorBackground[] = {BINV_EDGE,1}; };
         class Binv_TrackVest: BinvLabel { BINV_LOAD(2); colorBackground[] = {BINV_EDGE,1}; };
         class Binv_TrackBackpack: BinvLabel { BINV_LOAD(3); colorBackground[] = {BINV_EDGE,1}; };
 
-        class Binv_ListBgGround: RscText { idc = -1; colorBackground[] = {BINV_PANEL,1}; BINV_LIST(0); };
-        class Binv_ListBgUniform: RscText { idc = -1; colorBackground[] = {BINV_PANEL,1}; BINV_LIST(1); };
-        class Binv_ListBgVest: RscText { idc = -1; colorBackground[] = {BINV_PANEL,1}; BINV_LIST(2); };
-        class Binv_ListBgBackpack: RscText { idc = -1; colorBackground[] = {BINV_PANEL,1}; BINV_LIST(3); };
+        class Binv_ListBgGround: RscText { idc = -1; colorBackground[] = {BINV_PANEL,BINV_FADE}; BINV_LIST_EXTERNAL; };
+        class Binv_ListBgUniform: RscText { idc = -1; colorBackground[] = {BINV_PANEL,BINV_FADE}; BINV_LIST(1); };
+        class Binv_ListBgVest: RscText { idc = -1; colorBackground[] = {BINV_PANEL,BINV_FADE}; BINV_LIST(2); };
+        class Binv_ListBgBackpack: RscText { idc = -1; colorBackground[] = {BINV_PANEL,BINV_FADE}; BINV_LIST(3); };
 
         BINV_SLOT_LAYER(Primary,BINV_WEAPON(1));
         BINV_SLOT_LAYER(PrimaryMuzzle,BINV_PART(1,0,6));
@@ -269,19 +315,19 @@ class RscDisplayInventory
         BINV_SLOT_LAYER(PrimaryMagGL,BINV_PART(1,4,6));
         BINV_SLOT_LAYER(PrimaryMag,BINV_PART(1,5,6));
 
-        BINV_SLOT_LAYER(Launcher,BINV_WEAPON(2));
-        BINV_SLOT_LAYER(LauncherMuzzle,BINV_PART(2,0,5));
-        BINV_SLOT_LAYER(LauncherBipod,BINV_PART(2,1,5));
-        BINV_SLOT_LAYER(LauncherPointer,BINV_PART(2,2,5));
-        BINV_SLOT_LAYER(LauncherOptic,BINV_PART(2,3,5));
-        BINV_SLOT_LAYER(LauncherMag,BINV_PART(2,4,5));
+        BINV_SLOT_LAYER(Launcher,BINV_WEAPON(BINV_LAUNCHER));
+        BINV_SLOT_LAYER(LauncherMuzzle,BINV_PART(BINV_LAUNCHER,0,5));
+        BINV_SLOT_LAYER(LauncherBipod,BINV_PART(BINV_LAUNCHER,1,5));
+        BINV_SLOT_LAYER(LauncherPointer,BINV_PART(BINV_LAUNCHER,2,5));
+        BINV_SLOT_LAYER(LauncherOptic,BINV_PART(BINV_LAUNCHER,3,5));
+        BINV_SLOT_LAYER(LauncherMag,BINV_PART(BINV_LAUNCHER,4,5));
 
-        BINV_SLOT_LAYER(Handgun,BINV_WEAPON(3));
-        BINV_SLOT_LAYER(HandgunMuzzle,BINV_PART(3,0,5));
-        BINV_SLOT_LAYER(HandgunBipod,BINV_PART(3,1,5));
-        BINV_SLOT_LAYER(HandgunPointer,BINV_PART(3,2,5));
-        BINV_SLOT_LAYER(HandgunOptic,BINV_PART(3,3,5));
-        BINV_SLOT_LAYER(HandgunMag,BINV_PART(3,4,5));
+        BINV_SLOT_LAYER(Handgun,BINV_WEAPON(BINV_SIDEARM));
+        BINV_SLOT_LAYER(HandgunMuzzle,BINV_PART(BINV_SIDEARM,0,5));
+        BINV_SLOT_LAYER(HandgunBipod,BINV_PART(BINV_SIDEARM,1,5));
+        BINV_SLOT_LAYER(HandgunPointer,BINV_PART(BINV_SIDEARM,2,5));
+        BINV_SLOT_LAYER(HandgunOptic,BINV_PART(BINV_SIDEARM,3,5));
+        BINV_SLOT_LAYER(HandgunMag,BINV_PART(BINV_SIDEARM,4,5));
 
         BINV_SLOT_LAYER(Uniform,BINV_BAG(1));
         BINV_SLOT_LAYER(Vest,BINV_BAG(2));
@@ -295,7 +341,7 @@ class RscDisplayInventory
         BINV_SLOT_LAYER(Map,BINV_TOOL(0));
         BINV_SLOT_LAYER(GPS,BINV_TOOL(1));
         #ifndef BINV_CARGO_RADIOS
-        BINV_SLOT_LAYER(Radio,BINV_TOOL(2));
+        BINV_SLOT_LAYER(Radio,BINV_RADIO);
         #endif
         BINV_SLOT_LAYER(Compass,BINV_TOOL(3));
         BINV_SLOT_LAYER(Watch,BINV_TOOL(4));
@@ -303,35 +349,35 @@ class RscDisplayInventory
 
     class controls
     {
-        class TitleBackground: RscText { colorBackground[] = {BINV_PANEL,1}; BINV_TITLE; };
-        class RankBackground: RscText { colorBackground[] = {BINV_PANEL,1}; BINV_RANK; };
+        class TitleBackground: RscText { colorBackground[] = {BINV_PANEL,BINV_FADE}; BINV_TITLE; };
+        class RankBackground: RscText { colorBackground[] = {BINV_PANEL,BINV_FADE}; BINV_RANK; };
         class RankPicture: RscPicture { colorText[] = {BINV_ACCENT,1}; BINV_RANK; };
         class PlayersName: RscText { colorText[] = {BINV_TEXT,1}; BINV_RECT(BINV_COL(0),158,0,0); };
 
-        class Binv_Equipment: BinvLabel { idc = 9400; BINV_RECT(BINV_CENTER(0,164),210,164,26); text = "EQUIPMENT"; style = 2; sizeEx = BINV_STR(16 * BINV_DY); colorText[] = {BINV_SECONDARY,1}; };
-        class Binv_Weapon1: BinvLabel { idc = 9401; BINV_RECT(BINV_COL(1),210,BINV_COL_W,26); style = 2; sizeEx = BINV_STR(19 * BINV_DY); };
-        class Binv_Weapon2: BinvLabel { idc = 9402; BINV_RECT(BINV_COL(2),210,BINV_COL_W,26); style = 2; sizeEx = BINV_STR(19 * BINV_DY); };
-        class Binv_Weapon3: BinvLabel { idc = 9403; BINV_RECT(BINV_COL(3),210,BINV_COL_W,26); style = 2; sizeEx = BINV_STR(19 * BINV_DY); };
+        class Binv_Equipment: BinvLabel { idc = 9400; BINV_BETTEREST_ONLY(BINV_CENTER(0,164),210,164,26); text = "EQUIPMENT"; style = 2; sizeEx = BINV_STR(16 * BINV_DY); colorText[] = {BINV_SECONDARY,1}; };
+        class Binv_Weapon1: BinvLabel { idc = 9401; BINV_WEAPON_NAME(1); style = BINV_STR(2 - 2 * BINV_IS_VANILLA - 2 * BINV_IS_AIO); sizeEx = BINV_STR(19 * BINV_DY); };
+        class Binv_Weapon2: BinvLabel { idc = 9402; BINV_WEAPON_NAME(BINV_LAUNCHER); style = BINV_STR(2 - 2 * BINV_IS_VANILLA - 2 * BINV_IS_AIO); sizeEx = BINV_STR(19 * BINV_DY); };
+        class Binv_Weapon3: BinvLabel { idc = 9403; BINV_WEAPON_NAME(BINV_SIDEARM); style = BINV_STR(2 - 2 * BINV_IS_VANILLA - 2 * BINV_IS_AIO); sizeEx = BINV_STR(19 * BINV_DY); };
 
-        class Binv_UniformType: BinvLabel { BINV_RECT(BINV_COL(1) + 74,376,BINV_COL_W - 84,17); text = "UNIFORM"; sizeEx = BINV_STR(15 * BINV_DY); colorText[] = {BINV_SECONDARY,1}; };
-        class Binv_UniformName: BinvLabel { idc = 9404; BINV_RECT(BINV_COL(1) + 74,393,BINV_COL_W - 84,25); sizeEx = BINV_STR(19 * BINV_DY); };
-        class Binv_VestType: BinvLabel { BINV_RECT(BINV_COL(2) + 74,376,BINV_COL_W - 84,17); text = "VEST"; sizeEx = BINV_STR(15 * BINV_DY); colorText[] = {BINV_SECONDARY,1}; };
-        class Binv_VestName: BinvLabel { idc = 9405; BINV_RECT(BINV_COL(2) + 74,393,BINV_COL_W - 84,25); sizeEx = BINV_STR(19 * BINV_DY); };
-        class Binv_BackpackType: BinvLabel { BINV_RECT(BINV_COL(3) + 74,376,BINV_COL_W - 84,17); text = "BACKPACK"; sizeEx = BINV_STR(15 * BINV_DY); colorText[] = {BINV_SECONDARY,1}; };
-        class Binv_BackpackName: BinvLabel { idc = 9406; BINV_RECT(BINV_COL(3) + 74,393,BINV_COL_W - 84,25); sizeEx = BINV_STR(19 * BINV_DY); };
+        class Binv_UniformType: BinvLabel { idc = 9438; BINV_BAG_TYPE(1); style = BINV_STR(2 * BINV_IS_VANILLA); text = "UNIFORM"; sizeEx = BINV_STR(15 * BINV_DY); colorText[] = {BINV_SECONDARY,1}; };
+        class Binv_UniformName: BinvLabel { idc = 9404; BINV_BAG_NAME(1); sizeEx = BINV_STR(19 * BINV_DY); };
+        class Binv_VestType: BinvLabel { idc = 9439; BINV_BAG_TYPE(2); style = BINV_STR(2 * BINV_IS_VANILLA); text = "VEST"; sizeEx = BINV_STR(15 * BINV_DY); colorText[] = {BINV_SECONDARY,1}; };
+        class Binv_VestName: BinvLabel { idc = 9405; BINV_BAG_NAME(2); sizeEx = BINV_STR(19 * BINV_DY); };
+        class Binv_BackpackType: BinvLabel { idc = 9440; BINV_BAG_TYPE(3); style = BINV_STR(2 * BINV_IS_VANILLA); text = "BACKPACK"; sizeEx = BINV_STR(15 * BINV_DY); colorText[] = {BINV_SECONDARY,1}; };
+        class Binv_BackpackName: BinvLabel { idc = 9406; BINV_BAG_NAME(3); sizeEx = BINV_STR(19 * BINV_DY); };
 
-        class Binv_Name: BinvLabel { idc = 9410; BINV_RECT(BINV_COL(0) + 37,158,BINV_COL_W - 42,45); sizeEx = BINV_STR(23 * BINV_DY); };
-        class Binv_Weight: BinvLabel { idc = 9411; BINV_RECT(BINV_COL(3),158,BINV_COL_W - 45,45); style = 1; sizeEx = BINV_STR(19 * BINV_DY); };
-        class Binv_Search: BinvEdit { idc = 9412; BINV_RECT(BINV_COL(1),166,BINV_COL_W - 28,29); text = ""; tooltip = "Search all containers (Ctrl+F). Esc clears."; };
-        class Binv_Clear: BinvButton { idc = 9413; BINV_RECT(BINV_COL(1) + BINV_COL_W - 28,166,28,29); text = "X"; tooltip = "Clear search"; };
-        class Binv_Hint: BinvLabel { idc = 9414; BINV_RECT(BINV_COL(1) + 5,166,BINV_COL_W - 40,29); text = "Search all containers    Ctrl+F"; sizeEx = BINV_STR(15 * BINV_DY); colorText[] = {BINV_SECONDARY,1}; };
-        class Binv_Status: BinvLabel { idc = 9415; BINV_RECT(BINV_COL(2),158,BINV_COL_W,45); style = 2; sizeEx = BINV_STR(15 * BINV_DY); colorText[] = {BINV_ACCENT,1}; };
+        class Binv_Name: BinvLabel { idc = 9410; BINV_TRIO(BINV_COL(0) + 37,158,BINV_COL_W - 42,45,BINV_VX(14.6) + 40,BINV_VY(1),134,BINV_U,64,0,500,63); sizeEx = BINV_STR(23 * BINV_DY); };
+        class Binv_Weight: BinvLabel { idc = 9411; BINV_TRIO(BINV_COL(3),158,BINV_COL_W - 65,45,BINV_VX(14.6) + 480,BINV_VY(1),280,BINV_U,1545,0,240,63); style = 1; sizeEx = BINV_STR(19 * BINV_DY); };
+        class Binv_Search: BinvEdit { idc = 9412; BINV_TRIO(BINV_COL(1),166,BINV_COL_W - 28,29,BINV_VX(14.6) + 180,BINV_VY(1) + 4,264,26,706,15,547,33); text = ""; tooltip = "Search all containers (Ctrl+F). Esc clears."; };
+        class Binv_Clear: BinvButton { idc = 9413; BINV_TRIO(BINV_COL(1) + BINV_COL_W - 28,166,28,29,BINV_VX(14.6) + 444,BINV_VY(1) + 4,26,26,1253,15,33,33); text = "X"; tooltip = "Clear search"; };
+        class Binv_Hint: BinvLabel { idc = 9414; BINV_TRIO(BINV_COL(1) + 5,166,BINV_COL_W - 40,29,BINV_VX(14.6) + 185,BINV_VY(1) + 4,254,26,711,15,530,33); text = "Search all containers    Ctrl+F"; sizeEx = BINV_STR(15 * BINV_DY); colorText[] = {BINV_SECONDARY,1}; };
+        class Binv_Status: BinvLabel { idc = 9415; BINV_TRIO(BINV_COL(2),158,BINV_COL_W,45,BINV_VX(15.1) + 170,BINV_VY(22.5),23.4 * BINV_U - 240,27,1292,0,250,63); style = 2; sizeEx = BINV_STR(15 * BINV_DY); colorText[] = {BINV_ACCENT,1}; };
 
         class ButtonBack: RscActiveText
         {
             color[] = {BINV_TEXT,1};
             colorActive[] = {BINV_INVALID,1};
-            BINV_RECT(BINV_COL(3) + BINV_COL_W - 22,171,19,19);
+            BINV_TRIO(BINV_COL(3) + BINV_COL_W - 22,171,19,19,BINV_VX(39) - 26,BINV_VY(1) + 8,19,19,1860,22,19,19);
         };
 
         class GroundLoad: RscProgress
@@ -339,11 +385,11 @@ class RscDisplayInventory
             colorBar[] = {BINV_ACCENT,1};
             colorExtBar[] = {BINV_INVALID,1};
             colorFrame[] = {BINV_EDGE,0};
-            BINV_RECT(BINV_COL(0),907,BINV_COL_W,BINV_BOTTOM_H);
+            BINV_LOAD_GROUND;
         };
         class TotalLoad: GroundLoad
         {
-            BINV_RECT(BINV_COL(1),907,BINV_SPAN - BINV_COL_W - BINV_GAP,BINV_BOTTOM_H);
+            BINV_LOAD_TOTAL;
         };
         class UniformLoad: GroundLoad { BINV_LOAD(1); };
         class VestLoad: GroundLoad { BINV_LOAD(2); };
@@ -362,33 +408,36 @@ class RscDisplayInventory
             colorBackground[] = {BINV_PANEL,0};
             colorScrollbar[] = {BINV_ACCENT,1};
             itemBackground[] = {BINV_EDGE,0.20};
-            BINV_LIST(0);
+            BINV_LIST_EXTERNAL;
         };
-        class SoldierContainer: GroundContainer { BINV_LIST(0); };
+        class SoldierContainer: GroundContainer { BINV_LIST_EXTERNAL; };
         class UniformContainer: GroundContainer { BINV_LIST(1); };
         class VestContainer: UniformContainer { BINV_LIST(2); };
         class BackpackContainer: UniformContainer { BINV_LIST(3); };
 
+        // Invisible click targets: Binv_GroundLabel and Binv_CrateLabel draw the tabs.
+        // Arma draws a clicked tab above its label, so anything visible here would cover it.
         class GroundTab: RscActiveText
         {
-            color[] = {BINV_TEXT,1};
-            colorActive[] = {BINV_ACCENT,1};
-            colorBackground[] = {BINV_SLOT,1};
-            colorBackgroundSelected[] = {BINV_ACCENT,0.36};
+            color[] = {0,0,0,0};
+            colorActive[] = {0,0,0,0};
+            colorText[] = {0,0,0,0};
+            colorBackground[] = {0,0,0,0};
+            colorBackgroundSelected[] = {0,0,0,0};
             style = 2;
             shadow = 0;
             sizeEx = BINV_STR(17 * BINV_DY);
-            BINV_RECT(BINV_COL(0),373,BINV_COL_W / 2 - 1,30);
+            BINV_TAB_GROUND;
         };
         class SoldierTab: GroundTab
         {
-            BINV_RECT(BINV_COL(0) + BINV_COL_W / 2 + 1,373,BINV_COL_W / 2 - 1,30);
+            BINV_TAB_CRATE;
         };
 
-        class Binv_GroundLabel: BinvLabel { idc = 9420; text = "Ground"; style = 2; BINV_RECT(BINV_COL(0),373,BINV_COL_W / 2 - 1,30); };
-        class Binv_CrateLabel: Binv_GroundLabel { idc = 9421; text = "Container"; BINV_RECT(BINV_COL(0) + BINV_COL_W / 2 + 1,373,BINV_COL_W / 2 - 1,30); };
-        class Binv_GroundLine: BinvLabel { idc = 9422; colorBackground[] = {BINV_ACCENT,1}; BINV_RECT(BINV_COL(0),401,BINV_COL_W / 2 - 1,2); };
-        class Binv_CrateLine: Binv_GroundLine { idc = 9423; BINV_RECT(BINV_COL(0) + BINV_COL_W / 2 + 1,401,BINV_COL_W / 2 - 1,2); };
+        class Binv_GroundLabel: BinvLabel { idc = 9420; text = "Ground"; style = 2; BINV_TAB_GROUND; };
+        class Binv_CrateLabel: Binv_GroundLabel { idc = 9421; text = "Container"; BINV_TAB_CRATE; };
+        class Binv_GroundLine: BinvLabel { idc = 9422; colorBackground[] = {BINV_ACCENT,1}; BINV_LINE_GROUND; };
+        class Binv_CrateLine: Binv_GroundLine { idc = 9423; BINV_LINE_CRATE; };
 
         class GroundFilter: RscCombo
         {
@@ -401,7 +450,7 @@ class RscDisplayInventory
             colorActive[] = {BINV_ACCENT,1};
             shadow = 0;
             sizeEx = BINV_STR(16 * BINV_DY);
-            BINV_RECT(BINV_COL(0),407,BINV_COL_W,30);
+            BINV_FILTER;
         };
 
         class ContainerMarker: GroundTab { w = "0"; h = "0"; };
@@ -424,19 +473,19 @@ class RscDisplayInventory
         class SlotPrimaryMagazineGL: SlotPrimary { BINV_PART(1,4,6); };
         class SlotPrimaryMagazine: SlotPrimary { BINV_PART(1,5,6); };
 
-        class SlotSecondary: SlotPrimary { BINV_WEAPON(2); };
-        class SlotSecondaryMuzzle: SlotPrimary { BINV_PART(2,0,5); };
-        class SlotSecondaryUnderBarrel: SlotPrimary { BINV_PART(2,1,5); };
-        class SlotSecondaryFlashlight: SlotPrimary { BINV_PART(2,2,5); };
-        class SlotSecondaryOptics: SlotPrimary { BINV_PART(2,3,5); };
-        class SlotSecondaryMagazine: SlotPrimary { BINV_PART(2,4,5); };
+        class SlotSecondary: SlotPrimary { BINV_WEAPON(BINV_LAUNCHER); };
+        class SlotSecondaryMuzzle: SlotPrimary { BINV_PART(BINV_LAUNCHER,0,5); };
+        class SlotSecondaryUnderBarrel: SlotPrimary { BINV_PART(BINV_LAUNCHER,1,5); };
+        class SlotSecondaryFlashlight: SlotPrimary { BINV_PART(BINV_LAUNCHER,2,5); };
+        class SlotSecondaryOptics: SlotPrimary { BINV_PART(BINV_LAUNCHER,3,5); };
+        class SlotSecondaryMagazine: SlotPrimary { BINV_PART(BINV_LAUNCHER,4,5); };
 
-        class SlotHandgun: SlotPrimary { BINV_WEAPON(3); };
-        class SlotHandgunMuzzle: SlotPrimary { BINV_PART(3,0,5); };
-        class SlotHandgunUnderBarrel: SlotPrimary { BINV_PART(3,1,5); };
-        class SlotHandgunFlashlight: SlotPrimary { BINV_PART(3,2,5); };
-        class SlotHandgunOptics: SlotPrimary { BINV_PART(3,3,5); };
-        class SlotHandgunMagazine: SlotPrimary { BINV_PART(3,4,5); };
+        class SlotHandgun: SlotPrimary { BINV_WEAPON(BINV_SIDEARM); };
+        class SlotHandgunMuzzle: SlotPrimary { BINV_PART(BINV_SIDEARM,0,5); };
+        class SlotHandgunUnderBarrel: SlotPrimary { BINV_PART(BINV_SIDEARM,1,5); };
+        class SlotHandgunFlashlight: SlotPrimary { BINV_PART(BINV_SIDEARM,2,5); };
+        class SlotHandgunOptics: SlotPrimary { BINV_PART(BINV_SIDEARM,3,5); };
+        class SlotHandgunMagazine: SlotPrimary { BINV_PART(BINV_SIDEARM,4,5); };
 
         class UniformSlot: SlotPrimary { BINV_BAG(1); };
         class VestSlot: SlotPrimary { BINV_BAG(2); };
@@ -452,7 +501,7 @@ class RscDisplayInventory
         #ifdef BINV_CARGO_RADIOS
         class SlotRadio: SlotPrimary { w = "0"; h = "0"; };
         #else
-        class SlotRadio: SlotPrimary { BINV_TOOL(2); };
+        class SlotRadio: SlotPrimary { BINV_RADIO; };
         #endif
         class SlotCompass: SlotPrimary { BINV_TOOL(3); };
         class SlotWatch: SlotPrimary { BINV_TOOL(4); };
@@ -484,9 +533,58 @@ class RscDisplayInventory
 
         class CA_ContainerBackground: RscText { w = "0"; h = "0"; };
         class CA_PlayerBackground: RscText { w = "0"; h = "0"; };
-        class UniformTab: GroundTab { w = "0"; h = "0"; };
-        class VestTab: UniformTab { w = "0"; h = "0"; };
-        class BackpackTab: UniformTab { w = "0"; h = "0"; };
+        // Drop targets for the closed containers in the Vanilla layout. Zero-sized in Betterest.
+        class UniformTab: GroundTab
+        {
+            colorBackground[] = {0,0,0,0};
+            colorBackgroundSelected[] = {0,0,0,0};
+            BINV_VANILLA_ONLY(BINV_VTAB(1),BINV_VY(2.5),BINV_VTAB_W,BINV_VTAB_W);
+        };
+        class VestTab: UniformTab { BINV_VANILLA_ONLY(BINV_VTAB(2),BINV_VY(2.5),BINV_VTAB_W,BINV_VTAB_W); };
+        class BackpackTab: UniformTab { BINV_VANILLA_ONLY(BINV_VTAB(3),BINV_VY(2.5),BINV_VTAB_W,BINV_VTAB_W); };
+
+        class Binv_OpenLine: BinvLabel { idc = 9441; BINV_VANILLA_ONLY(BINV_VTAB(1),BINV_VY(2.5),BINV_VTAB_W,2); colorBackground[] = {BINV_ACCENT,1}; };
+        class Binv_OpenLoad: BinvLabel { idc = 9442; BINV_VANILLA_ONLY(BINV_VX(26.1) - 56,BINV_VY(6),50,BINV_VHEAD_H); style = 1; colorText[] = {BINV_SECONDARY,1}; };
+        class Binv_NoMatches: BinvLabel { idc = 9443; BINV_VANILLA_ONLY(BINV_VX(15.1),BINV_VY(6) + 60,11 * BINV_U,24); style = 2; text = "No matches"; colorText[] = {BINV_SECONDARY,1}; };
+        class Binv_UniformBadge: BinvBadge { idc = 9444; BINV_VANILLA_ONLY(BINV_VTAB(1) + 92,BINV_VY(2.5) + 7,21,18); };
+        class Binv_VestBadge: BinvBadge { idc = 9445; BINV_VANILLA_ONLY(BINV_VTAB(2) + 92,BINV_VY(2.5) + 7,21,18); };
+        class Binv_BackpackBadge: BinvBadge { idc = 9446; BINV_VANILLA_ONLY(BINV_VTAB(3) + 92,BINV_VY(2.5) + 7,21,18); };
+        class Binv_GroundLoadLabel: BinvLabel { idc = 9447; BINV_NOT_BETTEREST(BINV_VX(1.5) + 6,BINV_VY(22.5),200,27,722,965,200,27); text = "CONTAINER LOAD"; sizeEx = BINV_STR(15 * BINV_DY); colorText[] = {BINV_SECONDARY,1}; };
+        class Binv_GroundLoadValue: BinvLabel { idc = 9448; BINV_NOT_BETTEREST(BINV_VX(12.5) - 56,BINV_VY(22.5),50,27,1220,965,50,27); style = 1; };
+        class Binv_TotalLoadLabel: Binv_GroundLoadLabel { idc = 9449; BINV_NOT_BETTEREST(BINV_VX(15.1) + 6,BINV_VY(22.5),160,27,48,91,200,54); text = "CARRIED LOAD"; };
+        class Binv_TotalLoadValue: Binv_GroundLoadValue { idc = 9450; BINV_NOT_BETTEREST(BINV_VX(38.5) - 56,BINV_VY(22.5),50,27,542,91,50,54); };
+
+        // AIO only: load percentages, empty search results and the shortcut row.
+        class Binv_UniformNoMatches: Binv_NoMatches { idc = 9460; BINV_AIO_ONLY(1448,BINV_AY(1) + 52,430,24); };
+        class Binv_VestNoMatches: Binv_NoMatches { idc = 9461; BINV_AIO_ONLY(1448,BINV_AY(2) + 52,430,24); };
+        class Binv_BackpackNoMatches: Binv_NoMatches { idc = 9462; BINV_AIO_ONLY(1448,BINV_AY(3) + 52,430,24); };
+        class Binv_UniformLoadValue: BinvLabel { idc = 9456; BINV_AIO_ONLY(1812,BINV_AY(1),61,29); style = 1; colorText[] = {BINV_SECONDARY,1}; };
+        class Binv_VestLoadValue: Binv_UniformLoadValue { idc = 9457; BINV_AIO_ONLY(1812,BINV_AY(2),61,29); };
+        class Binv_BackpackLoadValue: Binv_UniformLoadValue { idc = 9458; BINV_AIO_ONLY(1812,BINV_AY(3),61,29); };
+        #if __has_include("\exile_client\bootstrap\fn_postInit.sqf")
+        #else
+        BINV_HINT(Five,47,99,"Shift + drag",80,"Up to 5");
+        BINV_HINT(All,239,92,"Ctrl + drag",98,"All that fit");
+        BINV_HINT(Quantity,443,86,"Alt + drag",128,"Choose quantity");
+        BINV_HINT(Find,671,74,"Ctrl + F",73,"Search");
+        BINV_HINT(Weapon,832,122,"Hover a weapon",220,"Highlight compatible items");
+        #endif
+
+        // The button is transparent and last: Arma draws a focused button above its neighbours.
+        class Binv_LayoutPlate: BinvLabel { idc = 9455; BINV_PICK(0,0,29,27); colorBackground[] = {BINV_SLOT,1}; };
+        class Binv_LayoutIcon1: BinvLabel { idc = 9452; BINV_PICK(6,6,6,15); colorBackground[] = {BINV_SECONDARY,1}; };
+        class Binv_LayoutIcon2: Binv_LayoutIcon1 { idc = 9453; BINV_PICK(14,6,9,7); };
+        class Binv_LayoutIcon3: Binv_LayoutIcon1 { idc = 9454; BINV_PICK(14,15,9,6); };
+        class Binv_Layout: BinvButton
+        {
+            idc = 9451;
+            BINV_PICK(0,0,29,27);
+            text = "";
+            tooltip = "Inventory settings";
+            colorBackground[] = {0,0,0,0};
+            colorBackgroundActive[] = {BINV_ACCENT,0.25};
+            colorFocused[] = {0,0,0,0};
+        };
 
         #if __has_include("\exile_client\bootstrap\fn_postInit.sqf")
             #include "compat_exile.hpp"

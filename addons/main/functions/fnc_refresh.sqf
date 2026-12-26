@@ -13,10 +13,25 @@ if (isNull (_sources select 0)) then {
 };
 private _items = [primaryWeapon player, secondaryWeapon player, handgunWeapon player, uniform player, vest player, backpack player];
 private _boxes = _sources + [uniformContainer player, vestContainer player, backpackContainer player];
+private _vanilla = _d getVariable ["binv_vanilla", false];
+private _aio = _d getVariable ["binv_aio", false];
+if (_vanilla) then {[_d] call betterest_inv_main_fnc_showLists};
+if (_aio) then {[_d] call betterest_inv_main_fnc_aio};
+// Alt catchers belong to the lists that were open when Alt was pressed. Rebuild them after a tab change.
+if (isNil {_d getVariable "binv_pick"} && {(_d getVariable ["binv_overlays", []]) findIf {!ctrlShown ((_x getVariable "binv_from") select 2)} >= 0}) then {
+    [_d, "disarm"] call betterest_inv_main_fnc_transfer;
+    [_d, "arm"] call betterest_inv_main_fnc_transfer;
+};
+
+[_d] call betterest_inv_main_fnc_itemMenu;
 
 // Prefer native tab labels when available.
 {
     private _tab = _d displayCtrl _x;
+    // The engine recolors the tabs itself, and a focused one is drawn above our label.
+    _tab ctrlSetTextColor [0, 0, 0, 0];
+    _tab ctrlSetBackgroundColor [0, 0, 0, 0];
+    if (focusedCtrl _d isEqualTo _tab && {inputMouse 0 == 0}) then {ctrlSetFocus (_d displayCtrl 6554)};
     private _label = _d displayCtrl (9420 + _forEachIndex);
     private _text = ctrlText _tab;
     if (_text == "") then {
@@ -50,6 +65,7 @@ private _boxes = _sources + [uniformContainer player, vestContainer player, back
     };
     private _active = ctrlShown (_d displayCtrl ([632, 640] select _forEachIndex));
     _label ctrlShow (ctrlShown _tab);
+    // Solid at any transparency, because it covers the native tab text.
     _label ctrlSetBackgroundColor (if (_active) then {[BINV_SLOT, 1]} else {[BINV_PANEL, 1]});
     (_d displayCtrl (9422 + _forEachIndex)) ctrlShow _active;
 } forEach [6321, 6401];
@@ -100,7 +116,11 @@ if (_weapon != (_d getVariable ["binv_weapon", ""])) then {
         _d setVariable ["binv_mags", _mags];
         _d setVariable ["binv_compat", _compat];
     };
-    for "_i" from 0 to 2 do {(_d displayCtrl (9401 + _i)) ctrlSetText ((_d getVariable "binv_titles") select _i)};
+    for "_i" from 0 to 2 do {
+        private _title = _d displayCtrl (9401 + _i);
+        _title ctrlSetText ((_d getVariable "binv_titles") select _i);
+        if (_vanilla || _aio) then {_title ctrlSetTextColor (if (_i == _hover) then {[BINV_ACCENT, 1]} else {[BINV_TEXT, 1]})};
+    };
     _d setVariable ["binv_nextRows", 0];
 };
 if (_weapon != "") then {

@@ -67,3 +67,4 @@ if (isNull _measure) then {
     };
     _list setVariable ["binv_hl", _saved];
 } forEach [632, 640, 633, 638, 619];
+if (_d getVariable ["binv_vanilla", false]) then {[_d, _query, _compat] call betterest_inv_main_fnc_tabs};

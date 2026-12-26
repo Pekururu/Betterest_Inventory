@@ -1,11 +1,9 @@
 #include "script_component.hpp"
 
-// Single non-stacking PFH keeps uniform/vest/backpack lists visible after native inventory refreshes.
+// Single non-stacking PFH keeps the worn container lists for the current layout visible after native inventory refreshes.
 missionNamespace setVariable ["binv_showUntil", diag_tickTime + 1];
 
-{
-    ctrlShow [_x, true];
-} forEach [633, 638, 619];
+[findDisplay 602] call betterest_inv_main_fnc_showLists;
 
 if (missionNamespace getVariable ["binv_showPfh", -1] >= 0) exitWith {};
 
@@ -15,7 +13,7 @@ private _handle = [{
         missionNamespace setVariable ["binv_showPfh", -1];
         [_pfhId] call CBA_fnc_removePerFrameHandler;
     };
-    {ctrlShow [_x, true]} forEach [633, 638, 619];
+    [findDisplay 602] call betterest_inv_main_fnc_showLists;
 }, 0.02, []] call CBA_fnc_addPerFrameHandler;
 
 missionNamespace setVariable ["binv_showPfh", _handle];
