@@ -8,9 +8,9 @@ python tests/layout.py
 hemtt build
 ```
 
-Add `.hemttout/build` as a local mod in the Arma 3 Launcher alongside CBA_A3. Disable the Workshop copy. The layout test checks three resolutions, five UI scales, all three inventory layouts and four mod profiles.
+Add `.hemttout/build` as a local mod in the Arma 3 Launcher alongside CBA_A3. Disable the Workshop copy. The layout test checks three resolutions, five UI scales, all three inventory layouts, both weapon orders and four mod profiles.
 
-Control positions in `layout.hpp` hold every layout. `BINV_TRIO` takes the Betterest rectangle, then Vanilla, then AIO, and the `betterest_inv_layout` CBA setting picks one when the inventory opens.
+Control positions in `layout.hpp` hold every layout. `BINV_TRIO` takes the Betterest rectangle, then Vanilla, then AIO, and the `betterest_inv_layout` CBA setting picks one when the inventory opens. Colors work the same way: `fnc_colors.sqf` builds the shades and `palette.hpp` reads them.
 
 Keep rapification disabled in `addons/main/addon.toml`. Arma evaluates the optional mod guards at runtime. The logo paths in `mod.cpp` use the PBO prefix from `addons/main/$PBOPREFIX$`. Editable artwork lives in [artwork](artwork).
 

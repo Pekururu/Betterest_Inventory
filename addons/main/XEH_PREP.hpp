@@ -20,4 +20,6 @@ PREP(underCursor);
 PREP(showLists);
 PREP(tabs);
 PREP(aio);
-PREP(layoutPicker);
+PREP(settings);
+PREP(colors);
+PREP(itemMenu);

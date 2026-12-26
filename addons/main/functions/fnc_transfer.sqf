@@ -154,7 +154,7 @@ private _start = progressPosition _track;
 private _extra = (_delta / (maxLoad _target max 1)) min (1 - _start);
 if (isNull _last) then {
     _last = _d ctrlCreate ["RscText", -1];
-    _last ctrlSetBackgroundColor [1, 0.878, 0.678, 1];
+    _last ctrlSetBackgroundColor [BINV_PREVIEW, 1];
     _last ctrlEnable false;
     _d setVariable ["binv_bar", _last];
 };

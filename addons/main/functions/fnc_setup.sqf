@@ -6,7 +6,7 @@ params ["_d"];
 {(_d displayCtrl _x) ctrlShow false} forEach [9443, 9444, 9445, 9446];
 
 (_d displayCtrl 9451) ctrlAddEventHandler ["ButtonClick", {
-    [ctrlParent (_this select 0)] call betterest_inv_main_fnc_layoutPicker;
+    [ctrlParent (_this select 0)] call betterest_inv_main_fnc_settings;
 }];
 
 if (_d getVariable ["binv_vanilla", false]) then {
@@ -26,7 +26,7 @@ if (_d getVariable ["binv_vanilla", false]) then {
 if (_d getVariable ["binv_aio", false]) then {
     // Labels must not block the native slots and headers below them.
     {(_d displayCtrl _x) ctrlEnable false} forEach [9401, 9402, 9403, 9438, 9439, 9440, 9456, 9457, 9458, 9460, 9461, 9462];
-    {(_d displayCtrl _x) ctrlSetBackgroundColor [BINV_SLOT, 1]} forEach [9435, 9436, 9437];
+    {(_d displayCtrl _x) ctrlSetBackgroundColor [BINV_SLOT, BINV_FADE]} forEach [9435, 9436, 9437];
 };
 
 (_d displayCtrl 9413) ctrlAddEventHandler ["ButtonClick", {
@@ -40,6 +40,10 @@ if (_d getVariable ["binv_aio", false]) then {
     private _list = _d displayCtrl _x;
     _list ctrlAddEventHandler ["LBDrag", {
         _this call betterest_inv_main_fnc_startDrag;
+    }];
+    // CBA opens its item menu on this event. Style it right away instead of at the next refresh.
+    _list ctrlAddEventHandler ["LBDblClick", {
+        [betterest_inv_main_fnc_itemMenu, [ctrlParent (_this select 0)]] call CBA_fnc_execNextFrame;
     }];
     _list ctrlAddEventHandler ["MouseButtonDown", {
         private _worn = [uniformContainer player, vestContainer player, backpackContainer player];

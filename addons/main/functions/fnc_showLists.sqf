@@ -21,7 +21,11 @@ if (_open < 0 || {isNull (_boxes select _open)}) then {_open = (_boxes findIf {!
     private _list = _d displayCtrl _x;
     if (ctrlShown _list isNotEqualTo _active) then {_list ctrlShow _active};
     (_d displayCtrl (9404 + _forEachIndex)) ctrlShow _active;
-    (_d displayCtrl (9435 + _forEachIndex)) ctrlSetBackgroundColor (if (_active) then {[BINV_SLOT, 1]} else {[BINV_PANEL, 1]});
+    // A drag tints the tabs of closed containers until the button is released.
+    private _panel = _d displayCtrl (9435 + _forEachIndex);
+    if !(_panel getVariable ["binv_tinted", false]) then {
+        _panel ctrlSetBackgroundColor (if (_active) then {[BINV_SLOT, BINV_FADE]} else {[BINV_PANEL, BINV_FADE]});
+    };
     (_d displayCtrl (9438 + _forEachIndex)) ctrlSetTextColor (if (_active) then {[BINV_TEXT, 1]} else {[BINV_SECONDARY, 1]});
 } forEach _lists;
 

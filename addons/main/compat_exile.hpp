@@ -24,7 +24,7 @@ class ExileButtonCombineMags: RscButtonMenu
 class ExileContainerPopTabsBackground: RscText
 {
     BINV_RECT(BINV_MIX(BINV_COL(1),BINV_COL(1),716),BINV_MIX(929,937,1031),120,28);
-    colorBackground[] = {BINV_PANEL,0.95};
+    colorBackground[] = {BINV_PANEL,BINV_FADE};
 };
 class ExileContainerPopTabs: RscStructuredText
 {
@@ -51,7 +51,7 @@ class ExilePutPopTabsInput: RscEdit
 class ExilePlayerPopTabsBackground: RscText
 {
     BINV_RECT(BINV_MIX(BINV_COL(2) + 120,BINV_COL(2) + 120,1449),BINV_MIX(929,937,1031),120,28);
-    colorBackground[] = {BINV_PANEL,0.95};
+    colorBackground[] = {BINV_PANEL,BINV_FADE};
 };
 class ExilePlayerPopTabs: RscStructuredText
 {

@@ -40,6 +40,13 @@ private _targets = [
 
     private _slotAllowed = _slots isEqualTo [] || {(_slots select 0) == 0} || {_slotCode in _slots};
     private _fits = _slotAllowed && {(_mass <= ((maxLoad _box - loadAbs _box) max 0)) && {_box canAdd [_item, 1]}};
+    // Vanilla hides closed lists, so tint the container's tab instead.
+    if !(ctrlShown _ctrl) then {
+        private _panel = _display displayCtrl (9435 + _forEachIndex);
+        _panel setVariable ["binv_tinted", true];
+        _panel ctrlSetBackgroundColor (if (_fits) then {[BINV_ACCENT, 0.32]} else {[BINV_INVALID, 0.45]});
+        continue;
+    };
     if (_fits) then {
         _ctrl ctrlSetBackgroundColor [BINV_ACCENT, 0.32];
         _ctrl ctrlEnable true;
@@ -60,6 +67,8 @@ if (_display getVariable ["binv_dragResetPfh", -1] < 0) then {
                     _c ctrlSetBackgroundColor [0, 0, 0, 0];
                     _c ctrlEnable true;
                 } forEach [633, 638, 619];
+                {(_d displayCtrl _x) setVariable ["binv_tinted", false]} forEach [9435, 9436, 9437];
+                if (_d getVariable ["binv_vanilla", false]) then {[_d] call betterest_inv_main_fnc_showLists};
                 _d setVariable ["binv_dragResetPfh", -1];
             };
             [_pfhId] call CBA_fnc_removePerFrameHandler;

@@ -2,13 +2,20 @@
 
 if ((_this param [0, objNull]) isNotEqualTo player) exitWith {};
 
-_this spawn {
+binv_openCount = (missionNamespace getVariable ["binv_openCount", 0]) + 1;
+[_this, binv_openCount] spawn {
     disableSerialization;
-    params ["_unit", "_container", "_secondContainer"];
+    params ["_event", "_count"];
+    _event params ["_unit", "_container", ["_secondContainer", objNull]];
     private _deadline = diag_tickTime + 3;
-    waitUntil {!isNull findDisplay 602 || {diag_tickTime > _deadline}};
+    // Skip a previous inventory that is still closing. Only the latest opening may claim the display.
+    waitUntil {
+        _count != binv_openCount
+        || {diag_tickTime > _deadline}
+        || {!isNull findDisplay 602 && {!((findDisplay 602) getVariable ["binv_ready", false])}}
+    };
     private _display = findDisplay 602;
-    if (isNull _display || {_display getVariable ["binv_ready", false]}) exitWith {};
+    if (_count != binv_openCount || {isNull _display} || {_display getVariable ["binv_ready", false]}) exitWith {};
     _display setVariable ["binv_ready", true];
     _display setVariable ["binv_vanilla", betterest_inv_layout == 1];
     _display setVariable ["binv_aio", betterest_inv_layout == 2];
@@ -23,6 +30,11 @@ _this spawn {
     [_display] call betterest_inv_main_fnc_setup;
     [] call betterest_inv_main_fnc_keepVisible;
     [] call betterest_inv_main_fnc_tfarButtons;
+
+    if (diag_tickTime < missionNamespace getVariable ["binv_reopenSettings", 0]) then {
+        binv_reopenSettings = 0;
+        [_display] call betterest_inv_main_fnc_settings;
+    };
 
     // Soft-compat: Dual Weapons / secondary_weapons buttons swap player loadout and hide worn lists.
     if (isClass (configFile >> "CfgPatches" >> "secondary_weapons")) then {
