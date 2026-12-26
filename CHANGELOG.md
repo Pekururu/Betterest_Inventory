@@ -1,9 +1,30 @@
 # Betterest Inventory
 
-## 0.3.1 (unreleased)
+## 0.4.0
 
-- Use a persistent signing key. Server admins should install the included Betterest_Inventory.bikey when upgrading from 0.3.0.
-- Package launcher logos inside the main addon.
+Make the inventory your own: three layouts, a settings menu, color palettes and transparency.
+
+### Added
+
+- **Layouts.** Choose Betterest (default), Vanilla with one open container and match counts on its tabs, or the full-screen AIO.
+- **Settings menu.** Open it with the button beside the close button. Everything in it is also under CBA Addon Options.
+- **Color palettes.** Pick Amber (default), Olive, Steel, Violet or Mono, or make your own from a background, accent and text color.
+- **Background transparency.** Fade panels and slots while text, buttons and bars stay solid.
+- **Weapon swap.** Trade the positions of the launcher and sidearm, attachments included.
+
+### Changed
+
+- The Repack Magazines menu matches the inventory, has an icon and highlights the option under the cursor.
+
+### Fixed
+
+- Alt-drag no longer picks an item from the previous list after you change tabs with Alt held.
+- The Ground and container tab labels stay in place after you click them.
+- Quickly closing and reopening the inventory could leave it without names, search or weight.
+
+### Server admins
+
+- Releases are now signed with a persistent key. Install the included Betterest_Inventory.bikey when upgrading from 0.3.0.
 
 ## 0.3.0
 

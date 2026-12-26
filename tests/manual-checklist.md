@@ -78,15 +78,17 @@ Mark passing items with `[x]`. Add details under `Notes:` for anything that fail
 - [ ] `Esc`, `Cancel`, and clicking outside the modal cancel with **zero** items moved and hide the preview bar.
   - Notes:
 
-## 6. Magazine Repack (Right-Click Context Menu)
+## 6. Magazine Repack (Double-Click Item Menu)
 
-- [ ] **CBA-only (no ACE):** Right-clicking a partial magazine when you carry 2+ partials of that type shows **Repack Magazines**.
+- [ ] **CBA-only (no ACE):** Double-clicking a partial magazine when you carry 2+ partials of that type shows **Repack Magazines**.
   - Notes:
 - [ ] Repacking combines exact rounds into full mags + at most one remainder mag (verify total rounds before == after).
   - Notes:
 - [ ] Does not show for single-round items (grenades/smokes) or when only 1 partial magazine exists.
   - Notes:
 - [ ] **With ACE (`ace_magazinerepack`):** **Repack Magazines** is **not** duplicated (only ACE's own option appears).
+  - Notes:
+- [ ] The menu uses the inventory font and palette with a thin border, fits its text, lights up the option under the cursor and does not scroll. The border disappears with the menu.
   - Notes:
 
 ## 7. ACRE2 and TRE Integration (repeat with each mod separately)
@@ -124,6 +126,44 @@ Mark passing items with `[x]`. Add details under `Notes:` for anything that fail
 - [ ] After a real MP respawn, inventory opens cleanly and `Shift`/`Ctrl` drag still works.
   - Notes:
 - [ ] Quick check with a heavy modded loadout (RHS/CUP/ACE Medical/long weapon names) for truncation, tooltips, and smoothness.
+  - Notes:
+
+## 10. Inventory Layouts
+
+- [ ] A fresh profile opens in Betterest. **Addon Options > Betterest Inventory** lists `Betterest`, `Vanilla` and `AIO`.
+  - Notes:
+- [ ] The settings button opens the settings menu. Choosing another layout and **Apply** reopens the same container, and the choice survives a game restart.
+  - Notes:
+- [ ] Vanilla: clicking the uniform, vest and backpack switches the open list and moves the amber line.
+  - Notes:
+- [ ] Vanilla: dragging an item onto a closed container's tab stores it there. `Shift`, `Ctrl` and `Alt` drags work the same way.
+  - Notes:
+- [ ] Vanilla: tab numbers appear during search and weapon hover, and clearing the search restores rows in every container.
+  - Notes:
+- [ ] AIO: with a crate open and items on the ground, the Ground and crate tabs switch lists, and drops land in the open one.
+  - Notes:
+- [ ] AIO with TFAR: **Open SW** and **Open LR** sit below the radio and backpack slots. With Exile, its controls replace the shortcut row.
+  - Notes:
+- [ ] Repeat sections 4 to 8 in Vanilla and AIO.
+  - Notes:
+- [ ] Hold `Alt`, change container tab (Vanilla) or Ground/crate tab (any layout), then drag: the item comes from the list now shown.
+  - Notes:
+- [ ] Vanilla: while dragging, tabs of closed containers turn accent-colored if the item fits and red if not, and reset on release.
+  - Notes:
+- [ ] Click the Ground and crate tabs back and forth in every layout: each label stays centered, appears once, and the accent line follows the open tab.
+  - Notes:
+
+## 11. Settings Menu
+
+- [ ] The default look matches 0.3.0. Close, `Esc` and clicking outside discard unapplied choices. **Apply** and `Enter` reopen the inventory with the menu open.
+  - Notes:
+- [ ] Swap: launcher and sidearm trade places with their attachments, names and hover highlights in all three layouts.
+  - Notes:
+- [ ] Transparency at 0%, 50% and 100%: panels and slots fade, text, buttons, search and load bars stay solid.
+  - Notes:
+- [ ] Each palette recolors lists, tabs, selection, load bars and native drag highlights.
+  - Notes:
+- [ ] Moving a color slider selects Custom. Custom colors survive a game restart and switching to another palette and back.
   - Notes:
 
 ---

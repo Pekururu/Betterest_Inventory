@@ -4,6 +4,11 @@
 disableSerialization;
 params ["_d", "_action", ["_boxes", []]];
 private _ids = [632, 640, 633, 638, 619];
+// The container tabs only have a size in the Vanilla layout, where they accept drops for closed lists.
+private _fnc_target = {
+    private _hit = [_d, _ids + [6332, 6382, 6192]] call betterest_inv_main_fnc_underCursor;
+    if (_hit > 4) then {_hit - 3} else {_hit}
+};
 private _pick = _d getVariable ["binv_pick", []];
 private _status = _d displayCtrl 9415;
 private _overlays = _d getVariable ["binv_overlays", []];
@@ -98,7 +103,7 @@ if (count _pick == 2 && {(_pick select 0) isEqualType controlNull}) then {
     };
 };
 if (_action == "drop") exitWith {
-    private _to = [_d, _ids] call betterest_inv_main_fnc_underCursor;
+    private _to = call _fnc_target;
     [_d, "disarm"] call betterest_inv_main_fnc_transfer;
     if (_to < 0 || {count _pick != 4}) exitWith {};
     _pick params ["_from", "_source", "_class", "_ammo"];
@@ -129,7 +134,7 @@ if (_request isEqualTo [] && {inputMouse 0 == 0}) exitWith {
 private _to = -1;
 private _qty = 1;
 if (_request isEqualTo []) then {
-    _to = [_d, _ids] call betterest_inv_main_fnc_underCursor;
+    _to = call _fnc_target;
     if (inputAction "betterest_inv_stack_5" > 0) then {_qty = 5};
     if (inputAction "betterest_inv_stack_all" > 0) then {_qty = 1e6};
 } else {
@@ -149,7 +154,7 @@ private _start = progressPosition _track;
 private _extra = (_delta / (maxLoad _target max 1)) min (1 - _start);
 if (isNull _last) then {
     _last = _d ctrlCreate ["RscText", -1];
-    _last ctrlSetBackgroundColor [1, 0.878, 0.678, 1];
+    _last ctrlSetBackgroundColor [BINV_PREVIEW, 1];
     _last ctrlEnable false;
     _d setVariable ["binv_bar", _last];
 };
