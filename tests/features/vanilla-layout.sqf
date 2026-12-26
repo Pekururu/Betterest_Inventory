@@ -28,6 +28,19 @@
         ctrlShown (_layoutDisplay displayCtrl 9446),
         ctrlText (_layoutDisplay displayCtrl 9446)
     ];
+    // Closed tabs show whether a dragged item fits, then reset because no mouse button is held.
+    [_layoutDisplay, _layoutDisplay displayCtrl 638, "ItemMap"] call betterest_inv_main_fnc_dragFeedback;
+    private _tinted = [9435, 9436, 9437] apply {(_layoutDisplay displayCtrl _x) getVariable ["binv_tinted", false]};
+    sleep 0.5;
+    diag_log format ["QOL vanilla tint=%1 reset=%2", _tinted, [9435, 9436, 9437] apply {(_layoutDisplay displayCtrl _x) getVariable ["binv_tinted", false]}];
+    // Alt catchers follow a tab change made while Alt is held.
+    [_layoutDisplay, "arm"] call betterest_inv_main_fnc_transfer;
+    [_layoutDisplay, 2] call betterest_inv_main_fnc_showLists;
+    sleep 0.5;
+    private _armed = (_layoutDisplay getVariable ["binv_overlays", []]) apply {(_x getVariable "binv_from") select 0};
+    diag_log format ["QOL alt follows tab=%1 armed=%2", 4 in _armed && {!(3 in _armed)}, _armed];
+    [_layoutDisplay, "disarm"] call betterest_inv_main_fnc_transfer;
+    [_layoutDisplay, 1] call betterest_inv_main_fnc_showLists;
     diag_log "SHOT VANILLA";
     sleep 3.0;
     _layoutDisplay = [2] call _setLayout;

@@ -23,13 +23,13 @@ For manual installation, extract the release ZIP and add `@betterest_inv` as a l
 | Action | Result |
 |---|---|
 | Ctrl+F or click the search field | Search all four columns by item name or class. Press Esc or click X to clear. |
-| Hover over an equipped weapon | See carried rounds and magazine count for the primary muzzle. Compatible items light up in amber. |
+| Hover over an equipped weapon | See carried rounds and magazine count for the primary muzzle. Compatible items light up in the accent color. |
 | Hover over a shortened label | Read the full localized name. |
-| Drag | Move one item. The pale amber segment previews stack capacity and the header shows the weight change. |
+| Drag | Move one item. The pale segment previews stack capacity and the header shows the weight change. |
 | Shift + drag | Move up to five items. |
 | Ctrl + drag | Move as many items as fit. |
 | Hold Alt before dragging between lists | Choose a quantity for simple items, facewear or magazines. Press Enter to confirm or Esc to cancel. |
-| Right-click a partial magazine | Select **Repack Magazines** to combine two or more partial magazines of the same type. |
+| Double-click a partial magazine | Select **Repack Magazines** to combine two or more partial magazines of the same type. |
 
 In multiplayer, exact transfers require both objects to be local to your client.
 
@@ -39,7 +39,18 @@ In multiplayer, exact transfers require both objects to be local to your client.
 - **Vanilla** keeps the original Arma 3 arrangement with one open container. Numbers on the container tabs count search or weapon matches, including in closed containers.
 - **AIO** fills the screen: equipment on the left, loot in the middle, and uniform, vest and backpack on the right. Its arrangement is inspired by [AIO - Arma Inventory Overhaul](https://steamcommunity.com/sharedfiles/filedetails/?id=3830570288), a separate mod. No code or artwork from it is used.
 
-Switch with the button beside the close button, or under **Options > Addon Options > Betterest Inventory**. Every feature works in all three layouts.
+Every feature works in all three layouts.
+
+## Settings
+
+Open the settings menu with the button beside the close button. **Apply** saves your choices and reopens the inventory so you can see them.
+
+- **Inventory layout** picks one of the layouts above.
+- **Swap launcher and sidearm** trades the positions of those two weapons and their attachments.
+- **Background transparency** fades panels and slots from solid (0%) to invisible (100%). Text, buttons, tabs and bars stay solid.
+- **Colors** offers five palettes: Amber (default), Olive, Steel, Violet and Mono. Move the red, green and blue sliders to make a Custom palette from your own background, accent and text colors.
+
+The same settings are under **Options > Addon Options > Betterest Inventory**.
 
 ## Optional mods
 

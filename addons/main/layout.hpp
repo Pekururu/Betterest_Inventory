@@ -6,6 +6,10 @@
 #define BINV_DY (safeZoneH / 1080)
 
 // CBA setting, evaluated when the display opens: 0 Betterest, 1 Vanilla, 2 AIO. XEH_preInit guarantees a value.
+// Launcher and sidearm rows, traded when the player swaps them.
+#define BINV_SWAP (parseNumber (missionNamespace getVariable 'betterest_inv_swapWeapons'))
+#define BINV_LAUNCHER (2 + BINV_SWAP)
+#define BINV_SIDEARM (3 - BINV_SWAP)
 // Expressions stay comma-free because they pass through macro arguments.
 #define BINV_LAYOUT (missionNamespace getVariable 'betterest_inv_layout')
 // Each is 1 in its own layout and 0 in the others.
@@ -89,9 +93,11 @@
 #define BINV_SW BINV_TRIO(BINV_COL(0) + 250,214,58,18,BINV_VX(19.54) + 7,BINV_VY(22.1) - 21,58,18,266,978,108,21)
 #define BINV_LR BINV_TRIO(BINV_CENTER(3,60),353,60,18,BINV_VTAB(3) + 29.5,BINV_VY(2.5) + 63,60,18,1317,BINV_AY(3) + 162,123,24)
 
-// Layout button: sits left of the close button in every layout.
+// Settings button: sits left of the close button in every layout.
 #define BINV_PICK(left,top,width,height) BINV_TRIO(BINV_COL(3) + 253 + (left),167 + (top),width,height,BINV_VX(39) - 63 + (left),BINV_VY(1) + 3 + (top),width,height,1803 + (left),18 + (top),width,height)
 
 #define BINV_GRID ((((safeZoneW / safeZoneH) min 1.2) / 1.2) / 25)
 #define BINV_FONT BINV_STR((0.78 * BINV_GRID) min (17 * BINV_DY))
 #define BINV_ROW BINV_STR((1.6 * BINV_GRID) min (39 * BINV_DY))
+// fnc_itemMenu repeats this height.
+#define BINV_MENU_ROW BINV_STR((0.95 * BINV_GRID) min (22 * BINV_DY))

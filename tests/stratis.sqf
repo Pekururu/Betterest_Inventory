@@ -61,5 +61,6 @@
 #include "features\acre-tre.sqf"
 #include "features\repack.sqf"
 #include "features\vanilla-layout.sqf"
+#include "features\settings.sqf"
     diag_log "BI_TEST DONE";
 };

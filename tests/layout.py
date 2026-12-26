@@ -26,7 +26,7 @@ def expand(folder, mods):
     return json.loads((folder / 'out.json').read_text())
 
 
-def check(display, width, height, scale, layout):
+def check(display, width, height, scale, layout, swap):
     sh = 1 / scale
     sw = sh * width / height * .75
     values = dict(safeZoneX=(1 - sw) / 2, safeZoneY=(1 - sh) / 2, safeZoneW=sw, safeZoneH=sh)
@@ -34,6 +34,7 @@ def check(display, width, height, scale, layout):
     def pixels(expression, axis):
         expression = expression.replace('safeZoneW min (safeZoneH * 1.33333333)', str(min(sw, sh * 4 / 3)))
         expression = expression.replace("(missionNamespace getVariable 'betterest_inv_layout')", str(layout))
+        expression = expression.replace("(parseNumber (missionNamespace getVariable 'betterest_inv_swapWeapons'))", str(swap))
         for key, value in values.items():
             expression = expression.replace(key, str(value))
         assert re.fullmatch(r'[0-9. ()+*/-]+', expression), expression
@@ -65,6 +66,7 @@ def check(display, width, height, scale, layout):
     tabs = [rect(controls[bag + 'Tab']) for bag in ('Uniform', 'Vest', 'Backpack')]
     inside = lambda a, b: b[0] <= a[0] and b[1] <= a[1] and a[0] + a[2] <= b[0] + b[2] + .001 and a[1] + a[3] <= b[1] + b[3] + .001
     weapons = [rect(controls[f'Binv_Weapon{i}']) for i in (1, 2, 3)]
+    assert (slots['SlotSecondary'][:2] > slots['SlotHandgun'][:2]) == bool(swap)
     hosts = [slots[n] for n in ('SlotPrimary', 'SlotSecondary', 'SlotHandgun')]
     if layout == 2:
         assert all(inside(a, b) for a, b in zip(weapons, hosts))
@@ -130,12 +132,16 @@ with tempfile.TemporaryDirectory() as tmp:
         assert ('betterest_inv_compat_exile' in config['CfgPatches']) == ('exile_client' in mods)
         display = config['RscDisplayInventory']
         assert ('BinvTfarSwBtn' in display['controls']) == ('tfar' in mods)
+        fade = "(1 - (missionNamespace getVariable 'betterest_inv_transparency'))"
+        assert display['ControlsBackground']['Binv_BodyBg']['colorBackground'] == [
+            *(f"((missionNamespace getVariable 'binv_palette') select 0) select {i}" for i in range(3)), '0.97 * ' + fade]
+        assert display['ControlsBackground']['Binv_ListBgVest']['colorBackground'][3] == fade[1:-1]
         cargo_radios = 'acre' in mods or 'tre' in mods
         assert (display['controls']['SlotRadio']['w'] == '0') == cargo_radios
         for layer in ('BinvBg_Radio', 'BinvFrame_Radio'):
             assert (layer not in display['ControlsBackground']) == cargo_radios
         for width, height in [(1920, 1080), (2560, 1440), (3440, 1440)]:
             for scale in [.47, .55, .7, .85, 1]:
-                for layout in (0, 1, 2):
-                    check(display, width, height, scale, layout)
-        print(mods or 'CBA', 'passed 45 layout checks')
+                for layout, swap in itertools.product((0, 1, 2), (0, 1)):
+                    check(display, width, height, scale, layout, swap)
+        print(mods or 'CBA', 'passed 90 layout checks')
