@@ -62,5 +62,6 @@
 #include "features\repack.sqf"
 #include "features\vanilla-layout.sqf"
 #include "features\settings.sqf"
+#include "features\weight-warning.sqf"
     diag_log "BI_TEST DONE";
 };

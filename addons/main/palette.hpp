@@ -20,3 +20,6 @@
 #define BINV_PREVIEW BINV_SHADE(7)
 // Fixed, so "does not fit" reads the same in every palette.
 #define BINV_INVALID 0.83922,0.41961,0.39608
+// Weight warning. Fixed for the same reason.
+#define BINV_HEAVY 1,0.90196,0.2
+#define BINV_OVERLOADED 1,0.33333,0.29804

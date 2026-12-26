@@ -23,3 +23,4 @@ PREP(aio);
 PREP(settings);
 PREP(colors);
 PREP(itemMenu);
+PREP(weightText);
