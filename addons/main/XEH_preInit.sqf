@@ -23,6 +23,10 @@ if (hasInterface) then {
     } forEach [
         ["betterest_inv_layout", "LIST", "Inventory layout", "Betterest shows all containers side by side. Vanilla keeps the original Arma 3 arrangement. AIO fills the screen with equipment, loot and carried gear.", [[0, 1, 2], ["Betterest", "Vanilla", "AIO"], 0]],
         ["betterest_inv_swapWeapons", "CHECKBOX", "Swap launcher and sidearm", "Trades the positions of the launcher and sidearm slots.", false],
+        ["betterest_inv_pounds", "LIST", "Weight unit", "Unit for the carried weight and the quantity prompt.", [[false, true], ["Kilograms (kg)", "Pounds (lb)"], 0]],
+        ["betterest_inv_weightWarning", "CHECKBOX", "Weight warning", "Colors the weight and the carried load bar, and names the level beside the weight, when you carry a lot. Includes the item you are dragging. Does not affect movement.", true],
+        ["betterest_inv_weightHeavy", "SLIDER", "Heavy from", "Carried load that counts as heavy.", [0.05, 1, 0.8, 0, true]],
+        ["betterest_inv_weightOverloaded", "SLIDER", "Overloaded from", "Carried load that counts as overloaded.", [0.05, 1, 0.95, 0, true]],
         ["betterest_inv_transparency", "SLIDER", "Background transparency", "Fades panels and slots. Text, buttons and bars stay solid.", [0, 1, 0, 0, true]],
         ["betterest_inv_palette", "LIST", "Color palette", "Custom uses the three colors below.", [[0, 1, 2, 3, 4, 5], _names, 0], _recolor],
         ["betterest_inv_colorBackground", "COLOR", "Custom background", "Used by the Custom palette.", _background, _recolor],
@@ -37,6 +41,10 @@ if (hasInterface) then {
 } forEach [
     ["betterest_inv_layout", 0],
     ["betterest_inv_swapWeapons", false],
+    ["betterest_inv_pounds", false],
+    ["betterest_inv_weightWarning", true],
+    ["betterest_inv_weightHeavy", 0.8],
+    ["betterest_inv_weightOverloaded", 0.95],
     ["betterest_inv_transparency", 0],
     ["betterest_inv_palette", 0],
     ["betterest_inv_colorBackground", _background],

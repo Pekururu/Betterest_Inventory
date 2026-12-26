@@ -161,6 +161,10 @@ Mark passing items with `[x]`. Add details under `Notes:` for anything that fail
   - Notes:
 - [ ] Transparency at 0%, 50% and 100%: panels and slots fade, text, buttons, search and load bars stay solid.
   - Notes:
+- [ ] Weight warning: drag a heavy item across the 80% and 95% limits in each layout. Weight, carried load bar and label change before the drop and reset on release. With the setting off, nothing changes color.
+  - Notes:
+- [ ] Weight unit: kg and lb change the header and quantity prompt. **Apply** reopens the inventory with a crate open and with only the ground open.
+  - Notes:
 - [ ] Each palette recolors lists, tabs, selection, load bars and native drag highlights.
   - Notes:
 - [ ] Moving a color slider selects Custom. Custom colors survive a game restart and switching to another palette and back.

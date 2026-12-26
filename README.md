@@ -47,10 +47,12 @@ Open the settings menu with the button beside the close button. **Apply** saves 
 
 - **Inventory layout** picks one of the layouts above.
 - **Swap launcher and sidearm** trades the positions of those two weapons and their attachments.
+- **Weight unit** shows carried weight in kilograms (default) or pounds.
+- **Weight warning** (on by default) turns the weight and carried load bar yellow at 80% load and red at 95%, with **Heavy** or **Overloaded** beside the weight, including the item you are dragging. It never affects movement.
 - **Background transparency** fades panels and slots from solid (0%) to invisible (100%). Text, buttons, tabs and bars stay solid.
 - **Colors** offers five palettes: Amber (default), Olive, Steel, Violet and Mono. Move the red, green and blue sliders to make a Custom palette from your own background, accent and text colors.
 
-The same settings are under **Options > Addon Options > Betterest Inventory**.
+The same settings are under **Options > Addon Options > Betterest Inventory**, along with the two weight warning limits.
 
 ## Optional mods
 
