@@ -17,3 +17,7 @@ PREP(capacity);
 PREP(move);
 PREP(quantity);
 PREP(underCursor);
+PREP(showLists);
+PREP(tabs);
+PREP(aio);
+PREP(layoutPicker);

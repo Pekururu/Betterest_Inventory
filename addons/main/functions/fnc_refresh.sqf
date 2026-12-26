@@ -13,6 +13,10 @@ if (isNull (_sources select 0)) then {
 };
 private _items = [primaryWeapon player, secondaryWeapon player, handgunWeapon player, uniform player, vest player, backpack player];
 private _boxes = _sources + [uniformContainer player, vestContainer player, backpackContainer player];
+private _vanilla = _d getVariable ["binv_vanilla", false];
+private _aio = _d getVariable ["binv_aio", false];
+if (_vanilla) then {[_d] call betterest_inv_main_fnc_showLists};
+if (_aio) then {[_d] call betterest_inv_main_fnc_aio};
 
 // Prefer native tab labels when available.
 {
@@ -100,7 +104,11 @@ if (_weapon != (_d getVariable ["binv_weapon", ""])) then {
         _d setVariable ["binv_mags", _mags];
         _d setVariable ["binv_compat", _compat];
     };
-    for "_i" from 0 to 2 do {(_d displayCtrl (9401 + _i)) ctrlSetText ((_d getVariable "binv_titles") select _i)};
+    for "_i" from 0 to 2 do {
+        private _title = _d displayCtrl (9401 + _i);
+        _title ctrlSetText ((_d getVariable "binv_titles") select _i);
+        if (_vanilla || _aio) then {_title ctrlSetTextColor (if (_i == _hover) then {[BINV_ACCENT, 1]} else {[BINV_TEXT, 1]})};
+    };
     _d setVariable ["binv_nextRows", 0];
 };
 if (_weapon != "") then {

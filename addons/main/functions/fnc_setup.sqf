@@ -1,7 +1,33 @@
 #include "script_component.hpp"
+#include "\x\betterest_inv\addons\main\palette.hpp"
 
 params ["_d"];
-{(_d displayCtrl _x) ctrlEnable false} forEach [9414, 9420, 9421, 9422, 9423];
+{(_d displayCtrl _x) ctrlEnable false} forEach [9414, 9420, 9421, 9422, 9423, 9452, 9453, 9454, 9455];
+{(_d displayCtrl _x) ctrlShow false} forEach [9443, 9444, 9445, 9446];
+
+(_d displayCtrl 9451) ctrlAddEventHandler ["ButtonClick", {
+    [ctrlParent (_this select 0)] call betterest_inv_main_fnc_layoutPicker;
+}];
+
+if (_d getVariable ["binv_vanilla", false]) then {
+    // These labels sit on top of native slots and tabs in this layout.
+    {(_d displayCtrl _x) ctrlEnable false} forEach [9401, 9402, 9403, 9438, 9439, 9440, 9441, 9444, 9445, 9446];
+    {
+        private _slot = _d displayCtrl _x;
+        _slot setVariable ["binv_tab", _forEachIndex];
+        _slot ctrlAddEventHandler ["MouseButtonDown", {
+            params ["_slot", "_button"];
+            if (_button == 0) then {[ctrlParent _slot, _slot getVariable "binv_tab"] call betterest_inv_main_fnc_showLists};
+            false
+        }];
+    } forEach [6331, 6381, 6191];
+};
+
+if (_d getVariable ["binv_aio", false]) then {
+    // Labels must not block the native slots and headers below them.
+    {(_d displayCtrl _x) ctrlEnable false} forEach [9401, 9402, 9403, 9438, 9439, 9440, 9456, 9457, 9458, 9460, 9461, 9462];
+    {(_d displayCtrl _x) ctrlSetBackgroundColor [BINV_SLOT, 1]} forEach [9435, 9436, 9437];
+};
 
 (_d displayCtrl 9413) ctrlAddEventHandler ["ButtonClick", {
     private _d = ctrlParent (_this select 0);

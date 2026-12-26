@@ -33,6 +33,14 @@ For manual installation, extract the release ZIP and add `@betterest_inv` as a l
 
 In multiplayer, exact transfers require both objects to be local to your client.
 
+## Layouts
+
+- **Betterest** (default) shows nearby loot, uniform, vest and backpack side by side.
+- **Vanilla** keeps the original Arma 3 arrangement with one open container. Numbers on the container tabs count search or weapon matches, including in closed containers.
+- **AIO** fills the screen: equipment on the left, loot in the middle, and uniform, vest and backpack on the right. Its arrangement is inspired by [AIO - Arma Inventory Overhaul](https://steamcommunity.com/sharedfiles/filedetails/?id=3830570288), a separate mod. No code or artwork from it is used.
+
+Switch with the button beside the close button, or under **Options > Addon Options > Betterest Inventory**. Every feature works in all three layouts.
+
 ## Optional mods
 
 - **ACE3** handles repacking when its magazine repack component is loaded.
