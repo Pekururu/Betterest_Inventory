@@ -2,6 +2,7 @@
 
 ## 0.3.1 (unreleased)
 
+- Choose between the Betterest, Vanilla and AIO inventory layouts from the inventory or CBA Addon Options. Betterest remains the default.
 - Use a persistent signing key. Server admins should install the included Betterest_Inventory.bikey when upgrading from 0.3.0.
 - Package launcher logos inside the main addon.
 

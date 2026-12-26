@@ -10,6 +10,8 @@ _this spawn {
     private _display = findDisplay 602;
     if (isNull _display || {_display getVariable ["binv_ready", false]}) exitWith {};
     _display setVariable ["binv_ready", true];
+    _display setVariable ["binv_vanilla", betterest_inv_layout == 1];
+    _display setVariable ["binv_aio", betterest_inv_layout == 2];
 
     private _isGround = _container isKindOf "GroundWeaponHolder"
         || {_container isKindOf "WeaponHolder"}

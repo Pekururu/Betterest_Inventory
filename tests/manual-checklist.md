@@ -126,6 +126,25 @@ Mark passing items with `[x]`. Add details under `Notes:` for anything that fail
 - [ ] Quick check with a heavy modded loadout (RHS/CUP/ACE Medical/long weapon names) for truncation, tooltips, and smoothness.
   - Notes:
 
+## 10. Inventory Layouts
+
+- [ ] A fresh profile opens in Betterest. **Addon Options > Betterest Inventory** lists `Betterest`, `Vanilla` and `AIO`.
+  - Notes:
+- [ ] The layout button opens the picker. Choosing another layout reopens the same container, and the choice survives a game restart.
+  - Notes:
+- [ ] Vanilla: clicking the uniform, vest and backpack switches the open list and moves the amber line.
+  - Notes:
+- [ ] Vanilla: dragging an item onto a closed container's tab stores it there. `Shift`, `Ctrl` and `Alt` drags work the same way.
+  - Notes:
+- [ ] Vanilla: tab numbers appear during search and weapon hover, and clearing the search restores rows in every container.
+  - Notes:
+- [ ] AIO: with a crate open and items on the ground, the Ground and crate tabs switch lists, and drops land in the open one.
+  - Notes:
+- [ ] AIO with TFAR: **Open SW** and **Open LR** sit below the radio and backpack slots. With Exile, its controls replace the shortcut row.
+  - Notes:
+- [ ] Repeat sections 4 to 8 in Vanilla and AIO.
+  - Notes:
+
 ---
 
 ## Overall Result
