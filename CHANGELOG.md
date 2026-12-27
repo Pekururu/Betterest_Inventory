@@ -1,6 +1,8 @@
 # Betterest Inventory
 
-## Unreleased
+## 0.5.0
+
+See when you are carrying too much, and keep every container in view.
 
 ### Added
 
@@ -13,6 +15,7 @@
 
 ### Fixed
 
+- Clicking the uniform, vest or backpack in the Betterest and AIO layouts hid the other two lists.
 - Applying settings with only the ground open closed the inventory instead of reopening it.
 
 ## 0.4.0

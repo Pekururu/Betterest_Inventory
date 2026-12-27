@@ -15,7 +15,7 @@ private _items = [primaryWeapon player, secondaryWeapon player, handgunWeapon pl
 private _boxes = _sources + [uniformContainer player, vestContainer player, backpackContainer player];
 private _vanilla = _d getVariable ["binv_vanilla", false];
 private _aio = _d getVariable ["binv_aio", false];
-if (_vanilla) then {[_d] call betterest_inv_main_fnc_showLists};
+[_d] call betterest_inv_main_fnc_showLists;
 if (_aio) then {[_d] call betterest_inv_main_fnc_aio};
 // Alt catchers belong to the lists that were open when Alt was pressed. Rebuild them after a tab change.
 if (isNil {_d getVariable "binv_pick"} && {(_d getVariable ["binv_overlays", []]) findIf {!ctrlShown ((_x getVariable "binv_from") select 2)} >= 0}) then {

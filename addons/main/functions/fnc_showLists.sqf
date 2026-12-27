@@ -6,7 +6,10 @@ params ["_d", ["_open", -1]];
 if (isNull _d) exitWith {};
 private _lists = [633, 638, 619];
 if !(_d getVariable ["binv_vanilla", false]) exitWith {
-    {(_d displayCtrl _x) ctrlShow true} forEach _lists;
+    {
+        private _list = _d displayCtrl _x;
+        if !(ctrlShown _list) then {_list ctrlShow true};
+    } forEach _lists;
 };
 
 private _boxes = [uniformContainer player, vestContainer player, backpackContainer player];
