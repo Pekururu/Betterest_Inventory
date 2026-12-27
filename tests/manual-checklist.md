@@ -134,6 +134,8 @@ Mark passing items with `[x]`. Add details under `Notes:` for anything that fail
   - Notes:
 - [ ] The settings button opens the settings menu. Choosing another layout and **Apply** reopens the same container, and the choice survives a game restart.
   - Notes:
+- [ ] Betterest and AIO: clicking the uniform, vest and backpack, briefly and holding, keeps all three lists visible.
+  - Notes:
 - [ ] Vanilla: clicking the uniform, vest and backpack switches the open list and moves the amber line.
   - Notes:
 - [ ] Vanilla: dragging an item onto a closed container's tab stores it there. `Shift`, `Ctrl` and `Alt` drags work the same way.
