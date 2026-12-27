@@ -21,6 +21,14 @@ if (_d getVariable ["binv_vanilla", false]) then {
             false
         }];
     } forEach [6331, 6381, 6191];
+} else {
+    // Clicking a worn container makes Arma hide the other two lists. Bring them back right away.
+    {
+        private _slot = _d displayCtrl _x;
+        {
+            _slot ctrlAddEventHandler [_x, {[] call betterest_inv_main_fnc_keepVisible; false}];
+        } forEach ["MouseButtonDown", "MouseButtonUp"];
+    } forEach [6331, 6381, 6191];
 };
 
 if (_d getVariable ["binv_aio", false]) then {

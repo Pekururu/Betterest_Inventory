@@ -21,7 +21,7 @@ _scrim ctrlAddEventHandler ["ButtonClick", {
 }];
 
 private _group = _d ctrlCreate ["RscControlsGroupNoScrollbars", -1];
-_group ctrlSetPosition [_bx + _bw - 575 * _dx, _by + _bh + 6 * _dy, 575 * _dx, 520 * _dy];
+_group ctrlSetPosition [_bx + _bw - 575 * _dx, _by + _bh + 6 * _dy, 575 * _dx, 588 * _dy];
 _group ctrlCommit 0;
 
 private _make = {
@@ -46,8 +46,8 @@ private _hit = {
     _button ctrlAddEventHandler ["ButtonClick", _code];
 };
 
-["RscText", "", 0, 0, 575, 520, [BINV_EDGE, 1]] call _make;
-["RscText", "", 1, 1, 573, 518, [BINV_MAIN, 1]] call _make;
+["RscText", "", 0, 0, 575, 588, [BINV_EDGE, 1]] call _make;
+["RscText", "", 1, 1, 573, 586, [BINV_MAIN, 1]] call _make;
 
 ["INVENTORY LAYOUT", 8] call _heading;
 // Preview rectangles on a 152 x 92 canvas.
@@ -90,16 +90,30 @@ private _layoutFrames = [];
 } forEach ["Betterest", "Vanilla", "AIO"];
 
 ["SWAP LAUNCHER AND SIDEARM", 208] call _heading;
-private _swapButton = ["BinvButton", "", 482, 207, 80, 26] call _make;
-_swapButton ctrlAddEventHandler ["ButtonClick", {
-    private _d = ctrlParent (_this select 0);
-    private _pending = _d getVariable "binv_pending";
-    _pending set [1, !(_pending select 1)];
-    [_d] call (_d getVariable "binv_settingsDraw");
-}];
+private _toggle = {
+    params ["_top", "_index"];
+    private _button = ["BinvButton", "", 482, _top, 80, 26] call _make;
+    _button setVariable ["binv_index", _index];
+    _button ctrlAddEventHandler ["ButtonClick", {
+        params ["_button"];
+        private _d = ctrlParent _button;
+        private _pending = _d getVariable "binv_pending";
+        private _index = _button getVariable "binv_index";
+        _pending set [_index, !(_pending select _index)];
+        [_d] call (_d getVariable "binv_settingsDraw");
+    }];
+    _button
+};
+private _swapButton = [207, 1] call _toggle;
 
-["BACKGROUND TRANSPARENCY", 242] call _heading;
-private _fadeSlider = ["RscXSliderH", "", 250, 243, 250, 22] call _make;
+["WEIGHT UNIT", 242] call _heading;
+private _unitButton = [241, 6] call _toggle;
+
+["WEIGHT WARNING", 276] call _heading;
+private _warnButton = [275, 5] call _toggle;
+
+["BACKGROUND TRANSPARENCY", 310] call _heading;
+private _fadeSlider = ["RscXSliderH", "", 250, 311, 250, 22] call _make;
 _fadeSlider sliderSetRange [0, 100];
 _fadeSlider sliderSetSpeed [5, 5];
 _fadeSlider ctrlAddEventHandler ["SliderPosChanged", {
@@ -108,24 +122,24 @@ _fadeSlider ctrlAddEventHandler ["SliderPosChanged", {
     (_d getVariable "binv_pending") set [2, round _value / 100];
     [_d] call (_d getVariable "binv_settingsDraw");
 }];
-private _fadeValue = ["BinvLabel", "", 508, 242, 54, 24] call _make;
+private _fadeValue = ["BinvLabel", "", 508, 310, 54, 24] call _make;
 
-["COLORS", 276] call _heading;
+["COLORS", 344] call _heading;
 private _paletteFrames = [];
 private _customSwatches = [];
 private _custom = ["Custom", betterest_inv_colorBackground, betterest_inv_colorAccent, betterest_inv_colorText];
 {
     _x params ["_name", "_background", "_accent", "_text"];
     private _left = 13 + _forEachIndex * 92.5;
-    _paletteFrames pushBack (["RscText", "", _left, 304, 87, 56] call _make);
-    ["RscText", "", _left + 2, 306, 83, 52, [BINV_SLOT, 1]] call _make;
+    _paletteFrames pushBack (["RscText", "", _left, 372, 87, 56] call _make);
+    ["RscText", "", _left + 2, 374, 83, 52, [BINV_SLOT, 1]] call _make;
     private _swatches = [];
     {
-        _swatches pushBack (["RscText", "", _left + 6 + _forEachIndex * 25, 310, 25, 20, _x + [1]] call _make);
+        _swatches pushBack (["RscText", "", _left + 6 + _forEachIndex * 25, 378, 25, 20, _x + [1]] call _make);
     } forEach [_background, _accent, _text];
     if (_forEachIndex == count binv_presets) then {_customSwatches = _swatches};
-    ["BinvLabel", _name, _left + 4, 333, 79, 22] call _make;
-    [_left, 304, 87, 56, _forEachIndex, {
+    ["BinvLabel", _name, _left + 4, 401, 79, 22] call _make;
+    [_left, 372, 87, 56, _forEachIndex, {
         params ["_button"];
         private _d = ctrlParent _button;
         private _index = _button getVariable "binv_index";
@@ -143,7 +157,7 @@ private _custom = ["Custom", betterest_inv_colorBackground, betterest_inv_colorA
 // Red, green and blue of one color at a time. Moving a slider turns the shown palette into the Custom one.
 private _roleButtons = [];
 {
-    private _button = ["BinvButton", _x, 13 + _forEachIndex * 112, 370, 106, 26] call _make;
+    private _button = ["BinvButton", _x, 13 + _forEachIndex * 112, 438, 106, 26] call _make;
     _button setVariable ["binv_index", _forEachIndex];
     _button ctrlAddEventHandler ["ButtonClick", {
         params ["_button"];
@@ -153,12 +167,12 @@ private _roleButtons = [];
     }];
     _roleButtons pushBack _button;
 } forEach ["Background", "Accent", "Text"];
-["RscText", "", 349, 370, 213, 26, [BINV_EDGE, 1]] call _make;
-private _swatch = ["RscText", "", 350, 371, 211, 24] call _make;
+["RscText", "", 349, 438, 213, 26, [BINV_EDGE, 1]] call _make;
+private _swatch = ["RscText", "", 350, 439, 211, 24] call _make;
 
 private _channels = [];
 {
-    private _top = 404 + _forEachIndex * 26;
+    private _top = 472 + _forEachIndex * 26;
     ["BinvLabel", _x, 13, _top, 60, 22] call _make;
     private _slider = ["RscXSliderH", "", 80, _top, 420, 22] call _make;
     _slider sliderSetRange [0, 255];
@@ -178,12 +192,12 @@ private _channels = [];
     _channels pushBack [_slider, ["BinvLabel", "", 508, _top, 54, 22] call _make];
 } forEach ["Red", "Green", "Blue"];
 
-(["BinvLabel", "Also in Options > Addon Options", 12, 486, 300, 24] call _make) ctrlSetTextColor [BINV_SECONDARY, 1];
-(["BinvAccentButton", "Apply", 374, 485, 91, 26] call _make) ctrlAddEventHandler ["ButtonClick", {
+(["BinvLabel", "Also in Options > Addon Options", 12, 554, 300, 24] call _make) ctrlSetTextColor [BINV_SECONDARY, 1];
+(["BinvAccentButton", "Apply", 374, 553, 91, 26] call _make) ctrlAddEventHandler ["ButtonClick", {
     private _d = ctrlParent (_this select 0);
     [_d] call (_d getVariable "binv_modalConfirm");
 }];
-(["BinvButton", "Close", 471, 485, 91, 26] call _make) ctrlAddEventHandler ["ButtonClick", {
+(["BinvButton", "Close", 471, 553, 91, 26] call _make) ctrlAddEventHandler ["ButtonClick", {
     private _d = ctrlParent (_this select 0);
     [_d] call (_d getVariable "binv_modalClose");
 }];
@@ -194,13 +208,13 @@ private _colors = if (betterest_inv_palette < count binv_presets) then {
     _custom select [1, 3]
 };
 _d setVariable ["binv_custom", +(_custom select [1, 3])];
-_d setVariable ["binv_pending", [betterest_inv_layout, betterest_inv_swapWeapons, betterest_inv_transparency, betterest_inv_palette, +_colors]];
+_d setVariable ["binv_pending", [betterest_inv_layout, betterest_inv_swapWeapons, betterest_inv_transparency, betterest_inv_palette, +_colors, betterest_inv_weightWarning, betterest_inv_pounds]];
 _d setVariable ["binv_settingsRole", 0];
-_d setVariable ["binv_settingsCtrls", [_layoutFrames, _swapButton, _fadeSlider, _fadeValue, _paletteFrames, _customSwatches, _roleButtons, _swatch, _channels]];
+_d setVariable ["binv_settingsCtrls", [_layoutFrames, _swapButton, _fadeSlider, _fadeValue, _paletteFrames, _customSwatches, _roleButtons, _swatch, _channels, _warnButton, _unitButton]];
 _d setVariable ["binv_settingsDraw", {
     params ["_d"];
-    (_d getVariable "binv_pending") params ["_layout", "_swap", "_fade", "_palette", "_colors"];
-    (_d getVariable "binv_settingsCtrls") params ["_layoutFrames", "_swapButton", "_fadeSlider", "_fadeValue", "_paletteFrames", "_customSwatches", "_roleButtons", "_swatch", "_channels"];
+    (_d getVariable "binv_pending") params ["_layout", "_swap", "_fade", "_palette", "_colors", "_warn", "_pounds"];
+    (_d getVariable "binv_settingsCtrls") params ["_layoutFrames", "_swapButton", "_fadeSlider", "_fadeValue", "_paletteFrames", "_customSwatches", "_roleButtons", "_swatch", "_channels", "_warnButton", "_unitButton"];
     private _role = _d getVariable "binv_settingsRole";
     private _color = _colors select _role;
     {
@@ -209,8 +223,12 @@ _d setVariable ["binv_settingsDraw", {
             _x ctrlSetBackgroundColor (if (_forEachIndex == _selected) then {[BINV_ACCENT, 1]} else {[BINV_EDGE, 1]});
         } forEach _frames;
     } forEach [[_layoutFrames, _layout], [_paletteFrames, _palette]];
-    _swapButton ctrlSetText (["Off", "On"] select _swap);
-    _swapButton ctrlSetTextColor (if (_swap) then {[BINV_ACCENT, 1]} else {[BINV_TEXT, 1]});
+    {
+        _x params ["_button", "_on"];
+        _button ctrlSetText (["Off", "On"] select _on);
+        _button ctrlSetTextColor (if (_on) then {[BINV_ACCENT, 1]} else {[BINV_TEXT, 1]});
+    } forEach [[_swapButton, _swap], [_warnButton, _warn]];
+    _unitButton ctrlSetText (["kg", "lb"] select _pounds);
     _fadeSlider sliderSetPosition (_fade * 100);
     _fadeValue ctrlSetText format ["%1%2", round (_fade * 100), "%"];
     {_x ctrlSetBackgroundColor (((_d getVariable "binv_custom") select _forEachIndex) + [1])} forEach _customSwatches;
@@ -228,12 +246,14 @@ _d setVariable ["binv_modal", _group];
 _d setVariable ["binv_modalCtrls", [_scrim, _group]];
 _d setVariable ["binv_modalConfirm", {
     params ["_d"];
-    (_d getVariable "binv_pending") params ["_layout", "_swap", "_fade", "_palette", "_colors"];
+    (_d getVariable "binv_pending") params ["_layout", "_swap", "_fade", "_palette", "_colors", "_warn", "_pounds"];
     private _settings = [
         ["betterest_inv_layout", _layout],
         ["betterest_inv_swapWeapons", _swap],
         ["betterest_inv_transparency", _fade],
-        ["betterest_inv_palette", _palette]
+        ["betterest_inv_palette", _palette],
+        ["betterest_inv_weightWarning", _warn],
+        ["betterest_inv_pounds", _pounds]
     ];
     if (_palette == count binv_presets) then {
         _settings append [
@@ -254,6 +274,8 @@ _d setVariable ["binv_modalConfirm", {
     // Reopen the same container, with this menu on top.
     [(_d getVariable ["binv_sources", [objNull, objNull]]) select 1] spawn {
         params ["_cargo"];
+        // With only the ground open, the container is a ground holder that Arma deletes on closing.
+        if (["GroundWeaponHolder", "WeaponHolder", "WeaponHolderSimulated"] findIf {_cargo isKindOf _x} >= 0) then {_cargo = objNull};
         (findDisplay 602) closeDisplay 2;
         private _until = diag_tickTime + 3;
         waitUntil {isNull findDisplay 602 || {diag_tickTime > _until}};

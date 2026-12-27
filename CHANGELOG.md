@@ -1,5 +1,23 @@
 # Betterest Inventory
 
+## 0.5.0
+
+See when you are carrying too much, and keep every container in view.
+
+### Added
+
+- **Weight warning.** The weight and carried load bar turn yellow at 80% load and red at 95%, with Heavy or Overloaded beside the weight. The item you are dragging counts before you drop it. Turn it off in the settings menu, or change both limits in CBA Addon Options.
+- **Weight unit.** Choose kilograms (default) or pounds in the settings menu.
+
+### Changed
+
+- The header and quantity prompt show one weight unit instead of both.
+
+### Fixed
+
+- Clicking the uniform, vest or backpack in the Betterest and AIO layouts hid the other two lists.
+- Applying settings with only the ground open closed the inventory instead of reopening it.
+
 ## 0.4.0
 
 Make the inventory your own: three layouts, a settings menu, color palettes and transparency.

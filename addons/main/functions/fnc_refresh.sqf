@@ -15,7 +15,7 @@ private _items = [primaryWeapon player, secondaryWeapon player, handgunWeapon pl
 private _boxes = _sources + [uniformContainer player, vestContainer player, backpackContainer player];
 private _vanilla = _d getVariable ["binv_vanilla", false];
 private _aio = _d getVariable ["binv_aio", false];
-if (_vanilla) then {[_d] call betterest_inv_main_fnc_showLists};
+[_d] call betterest_inv_main_fnc_showLists;
 if (_aio) then {[_d] call betterest_inv_main_fnc_aio};
 // Alt catchers belong to the lists that were open when Alt was pressed. Rebuild them after a tab change.
 if (isNil {_d getVariable "binv_pick"} && {(_d getVariable ["binv_overlays", []]) findIf {!ctrlShown ((_x getVariable "binv_from") select 2)} >= 0}) then {
@@ -187,6 +187,15 @@ if (isClass (configFile >> "CfgPatches" >> "ace_movement")) then {
 };
 _d setVariable ["binv_mass", _mass];
 private _delta = [_d, "preview", _boxes] call betterest_inv_main_fnc_transfer;
-private _weight = (_mass + _delta) / 10;
-(_d displayCtrl 9411) ctrlSetText format ["%1%2 kg    %3 lb", ["", ">  "] select (_delta != 0), (_weight / 2.2046) toFixed 2, _weight toFixed 2];
+// Weight warning: 0 none, 1 heavy, 2 overloaded. The native bar reads slightly above load, so follow the bar.
+private _bar = _d displayCtrl 6308;
+private _level = 0;
+if (betterest_inv_weightWarning) then {
+    private _load = ((progressPosition _bar) max (load player)) + (_mass - loadAbs player + _delta) / (maxLoad player max 1);
+    _level = if (_load >= betterest_inv_weightOverloaded) then {2} else {parseNumber (_load >= betterest_inv_weightHeavy)};
+};
+private _weight = _d displayCtrl 9411;
+_weight ctrlSetText ((["", "Heavy    ", "Overloaded    "] select _level) + (["", ">  "] select (_delta != 0)) + ([_mass + _delta] call betterest_inv_main_fnc_weightText));
+_weight ctrlSetTextColor ([[BINV_TEXT, 1], [BINV_HEAVY, 1], [BINV_OVERLOADED, 1]] select _level);
+_bar ctrlSetTextColor ([[BINV_ACCENT, 1], [BINV_HEAVY, 1], [BINV_OVERLOADED, 1]] select _level);
 [_d] call betterest_inv_main_fnc_acreButtons;

@@ -153,19 +153,14 @@ _d setVariable ["binv_modalUpdate", {
     });
     private _mass = _disp getVariable ["binv_mass", loadAbs player];
     private _delta = (parseNumber (_to >= 2) - parseNumber ((_pick select 0) >= 2)) * (_limits select 1) * _n;
-    private _fromKg = (_mass / 22.046) toFixed 2;
-    private _toKg = ((_mass + _delta) / 22.046) toFixed 2;
-    private _toLb = ((_mass + _delta) / 10) toFixed 2;
     (_group controlsGroupCtrl 9507) ctrlSetText (if (_valid) then {
-        format ["Weight    %1 kg  >  %2 kg  (%3 lb)", _fromKg, _toKg, _toLb]
+        format ["Weight    %1  >  %2", [_mass] call betterest_inv_main_fnc_weightText, [_mass + _delta] call betterest_inv_main_fnc_weightText]
     } else {
         ""
     });
     _disp setVariable ["binv_request", if (_valid) then {[_pick, _to, _n]} else {[]}];
+    // Refresh turns this request into the projected weight in the header.
     [_disp, "preview"] call betterest_inv_main_fnc_transfer;
-    if (_valid) then {
-        (_disp displayCtrl 9411) ctrlSetText format ["%1%2 kg    %3 lb", ["", ">  "] select (_delta != 0), _toKg, _toLb];
-    };
     _valid
 }];
 
