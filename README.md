@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <img src=".github/assets/ai-assisted-badge.svg" alt="AI-assisted" title="AI-assisted dev. Cope accordingly." height="20">
+  <img src=".github/assets/ai-assisted-badge.svg" alt="AI-assisted dev. Cope accordingly." height="20">
 </p>
 
 Search nearby loot, your uniform, vest and backpack side by side in Arma 3. Hover over a weapon to find compatible ammo, then move exactly as much as you need.
