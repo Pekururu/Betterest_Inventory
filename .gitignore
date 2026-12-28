@@ -13,6 +13,8 @@
 *.hemttprivatekey
 *.zip
 *.7z
+*.figcraft
+*.vectorcraft
 
 # Logs, caches and editor files
 *.log
