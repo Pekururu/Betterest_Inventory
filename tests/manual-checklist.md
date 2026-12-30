@@ -67,6 +67,8 @@ Mark passing items with `[x]`. Add details under `Notes:` for anything that fail
   - Notes:
 - [ ] Releasing `Alt`, pressing `Esc`, pressing `Tab`, right-clicking, or **`Alt+Tab`bing out of Arma and back** never leaves invisible overlays stuck blocking normal clicks.
   - Notes:
+- [ ] Start an Alt+drag with an active search. Press Esc once before dropping. The drag ends, the inventory stays open and the search remains unchanged.
+  - Notes:
 - [ ] Dropping onto another container opens the in-display modal **on top of** the visible inventory (live amber capacity bar and header weight preview remain visible behind it).
   - Notes:
 - [ ] Modal works for: full magazines, partial magazines, 1-round items (grenades/smokes/40mm), facewear (`CfgGlasses`), and simple items.
@@ -75,7 +77,7 @@ Mark passing items with `[x]`. Add details under `Notes:` for anything that fail
   - Notes:
 - [ ] `Enter` and `Numpad Enter` confirm the exact move.
   - Notes:
-- [ ] `Esc`, `Cancel`, and clicking outside the modal cancel with **zero** items moved and hide the preview bar.
+- [ ] `Esc`, `Cancel`, and clicking outside the modal cancel with **zero** items moved, hide the preview bar and leave the inventory open.
   - Notes:
 
 ## 6. Magazine Repack (Double-Click Item Menu)
@@ -84,11 +86,17 @@ Mark passing items with `[x]`. Add details under `Notes:` for anything that fail
   - Notes:
 - [ ] Repacking combines exact rounds into full mags + at most one remainder mag (verify total rounds before == after).
   - Notes:
+- [ ] Spread two 15-round partials across vest and backpack alongside a full 30-round magazine. Repack once and verify two full magazines. Repeating leaves both untouched.
+  - Notes:
+- [ ] In multiplayer, check that a locked backpack is untouched and that a second client sees the same contents after repacking and dropping the backpack.
+  - Notes:
 - [ ] Does not show for single-round items (grenades/smokes) or when only 1 partial magazine exists.
   - Notes:
 - [ ] **With ACE (`ace_magazinerepack`):** **Repack Magazines** is **not** duplicated (only ACE's own option appears).
   - Notes:
 - [ ] The menu uses the inventory font and palette with a thin border, fits its text, lights up the option under the cursor and does not scroll. The border disappears with the menu.
+  - Notes:
+- [ ] Open the menu, click the search field to dismiss it, then reopen it. Repeat with another mod's CBA item action. Each opening shows one styled menu and dismissal leaves no panel behind.
   - Notes:
 
 ## 7. ACRE2 and TRE Integration (repeat with each mod separately)

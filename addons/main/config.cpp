@@ -516,7 +516,7 @@ class RscDisplayInventory
             sizeEx = BINV_STR(13 * BINV_DY);
             colorDisabled[] = {BINV_TEXT,0.5};
             colorBackgroundDisabled[] = {BINV_PANEL,1};
-            action = "[] spawn { if (isNil 'TFAR_RadioSettingsNamespace') exitWith {}; (findDisplay 602) closeDisplay 2; private _t = diag_tickTime + 3; waitUntil { isNull findDisplay 602 || {diag_tickTime > _t} }; if (isNull findDisplay 602 && {!isNil 'TFAR_fnc_haveSWRadio'} && {call TFAR_fnc_haveSWRadio}) then { TF_sw_dialog_radio = call TFAR_fnc_activeSwRadio; call TFAR_fnc_onSwDialogOpen; }; };";
+            action = "[false] call betterest_inv_main_fnc_radioDialog";
         };
         class BinvTfarLrFrame: BinvFrame { idc = 9432; BINV_LR; };
         class BinvTfarLrBtn: BinvButton
@@ -527,7 +527,7 @@ class RscDisplayInventory
             sizeEx = BINV_STR(13 * BINV_DY);
             colorDisabled[] = {BINV_TEXT,0.5};
             colorBackgroundDisabled[] = {BINV_PANEL,1};
-            action = "[] spawn { (findDisplay 602) closeDisplay 2; private _t = diag_tickTime + 3; waitUntil { isNull findDisplay 602 || {diag_tickTime > _t} }; if (isNull findDisplay 602 && {!isNil 'TFAR_fnc_haveLRRadio'} && {call TFAR_fnc_haveLRRadio}) then { TF_lr_dialog_radio = call TFAR_fnc_activeLrRadio; call TFAR_fnc_onLrDialogOpen; }; };";
+            action = "[true] call betterest_inv_main_fnc_radioDialog";
         };
         #endif
 

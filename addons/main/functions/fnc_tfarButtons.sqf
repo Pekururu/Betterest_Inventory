@@ -1,3 +1,23 @@
+/* -----------------------------------------------------------------------------
+	Function: betterest_inv_main_fnc_tfarButtons
+
+	Description:
+		Enable available TFAR radio controls.
+
+	Parameters:
+		None
+
+	Returns:
+		None
+
+	Examples:
+		(begin example)
+			[] call betterest_inv_main_fnc_tfarButtons;
+		(end)
+
+	Author:
+		Pek
+----------------------------------------------------------------------------- */
 #include "script_component.hpp"
 
 private _display = findDisplay 602;

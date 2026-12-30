@@ -14,6 +14,8 @@ Control positions in `layout.hpp` hold every layout. `BINV_TRIO` takes the Bette
 
 Keep rapification disabled in `addons/main/addon.toml`. Arma evaluates the optional mod guards at runtime. The logo paths in `mod.cpp` use the PBO prefix from `addons/main/$PBOPREFIX$`. Editable artwork lives in [artwork](artwork).
 
+See [engineering notes](NOTES.md) for local diagnostics, refresh timing and transfer behavior.
+
 ## In-game tests
 
 Use a disposable single-player Stratis mission with an unarmed NATO soldier on clear ground. The test changes equipment, creates cargo and switches the player unit.

@@ -1,5 +1,17 @@
 # Betterest Inventory
 
+## 0.5.1
+
+### Fixed
+
+- Pressing Esc during Alt+drag cancels the drag without also clearing search or closing the inventory.
+- Repacking now checks each magazine change and attempts to restore the original magazines if a step fails. This fixes a fallback that could duplicate magazines or report success after losing rounds.
+
+### Performance
+
+- The inventory skips the search for the item menu when it is closed and checks less often for nearby loot when the ground is empty.
+- ACRE2 and TRE radio buttons now check only visible rows in long lists.
+
 ## 0.5.0
 
 See when you are carrying too much, and keep every container in view.
